@@ -1,0 +1,71 @@
+{
+  "database_version": "2026.12-official",
+  "last_aggregated_at": "2026-12-07T21:48:21Z",
+  "retrieval_status": "VERIFIED_OFFICIAL_SYNC",
+  "synthetic_records": 0,
+  "total_substances": 2747,
+  "verified_counts": {
+    "real_cas_numbers": 2069,
+    "pubchem_cids_linked": 2268,
+    "epa_dtxsid_crosslinks": 1853,
+    "echa_svhc_substances": 314,
+    "echa_pops_substances": 259,
+    "echa_annex_xvii_restricted": 1414,
+    "eu_rohs_annex_ii_flagged": 9,
+    "california_oehha_prop65": 964
+  },
+  "total_sources_ingested": 3,
+  "sources": {
+    "echa_eu": {
+      "name": "European Chemicals Agency (ECHA)",
+      "jurisdiction": "European Union (EU)",
+      "ingestion_mode": "Bulk official sync via NIH PubChem ECHA Regulatory mirror",
+      "scope": "REACH SVHC Candidate List (Art. 59), EU POPs Regulation (EU 2019/1021), REACH Annex XVII Restrictions + EU RoHS Annex II flags",
+      "record_counts": {
+        "svhc_substances": 314,
+        "pops_substances": 259,
+        "annex_xvii_restricted": 1414,
+        "rohs_annex_ii": 9
+      },
+      "acquired_at": "2026-12-07",
+      "official_url": "https://echa.europa.eu/candidate-list-table"
+    },
+    "california_oehha_prop65": {
+      "name": "California OEHHA Proposition 65",
+      "jurisdiction": "United States \u2014 California",
+      "ingestion_mode": "Bulk official sync via NIH PubChem OEHHA mirror",
+      "scope": "Safe Drinking Water and Toxic Enforcement Act of 1986 (Cancer & Reproductive Toxicity listings)",
+      "record_counts": {
+        "prop65_substances": 964
+      },
+      "acquired_at": "2026-12-07",
+      "official_url": "https://oehha.ca.gov/proposition-65/proposition-65-list"
+    },
+    "nih_pubchem": {
+      "name": "NIH PubChem (PUG-REST & PUG-View)",
+      "jurisdiction": "United States / Global",
+      "ingestion_mode": "Bulk molecular identity enrichment + live on-demand GHS/HSDB lookup",
+      "scope": "Verified CIDs, CAS Registry Numbers, EC Numbers, EPA DTXSID cross-IDs, Molecular Formulas, SMILES, InChIKeys, IUPAC Names, and live GHS/HSDB",
+      "record_counts": {
+        "cids_linked": 2268,
+        "dtxsid_crosslinks": 1853
+      },
+      "acquired_at": "2026-12-07",
+      "official_url": "https://pubchem.ncbi.nlm.nih.gov/"
+    }
+  },
+  "criteria_evaluators": {
+    "kemi_prio_criteria": {
+      "name": "Swedish KemI PRIO Criteria Evaluator",
+      "jurisdiction": "Sweden / Nordic",
+      "mode": "Rule-based criteria screening derived from verified ECHA/OEHHA/PubChem hazard attributes (not a raw KemI bulk export)",
+      "official_url": "https://www.kemi.se/prio-start"
+    },
+    "cirpass_espr_mapper": {
+      "name": "CIRPASS-2 / EU ESPR JSON-LD Mapper",
+      "jurisdiction": "European Union (EU)",
+      "mode": "Local DPP payload formatter",
+      "official_url": "https://environment.ec.europa.eu/topics/circular-economy/ecodesign-sustainable-products-regulation_en"
+    }
+  }
+}

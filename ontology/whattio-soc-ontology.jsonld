@@ -1,0 +1,197 @@
+{
+  "@context": {
+    "soc": "https://ontology.whattio.me/soc/v1#",
+    "cirpass": "https://data.cirpass2.eu/ontology/core#",
+    "espr": "https://data.europa.eu/r5r/espr#",
+    "dpp": "https://ontology.whattio.me/dpp/v1#",
+    "schema": "http://schema.org/",
+    "dc": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "echa": "https://echa.europa.eu/ontology#",
+    "prio": "https://kemi.se/prio/ontology#",
+    "comptox": "https://comptox.epa.gov/dashboard/ontology#",
+    "pubchem": "https://pubchem.ncbi.nlm.nih.gov/ontology#"
+  },
+  "@graph": [
+    {
+      "@id": "soc:SubstanceOfConcern",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Substance of Concern (SoC)",
+      "rdfs:comment": "A chemical element, compound, group of compounds, or nanomaterial meeting hazard or regulatory thresholds under EU REACH SVHC, Swedish KemI PRIO, US EPA CompTox/ECOTOX, or international risk databases.",
+      "rdfs:subClassOf": "schema:ChemicalSubstance"
+    },
+    {
+      "@id": "soc:ChemicalIdentifier",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Chemical Identifier Group",
+      "rdfs:comment": "Canonical and registry identifiers including CAS RN, EC number, IUPAC nomenclature, SMILES, InChIKey, PubChem CID, and EPA DTXSID."
+    },
+    {
+      "@id": "soc:HarmonizedHazardClassification",
+      "@type": "rdfs:Class",
+      "rdfs:label": "GHS / CLP Classification",
+      "rdfs:comment": "Standardized Globally Harmonized System (GHS) signal words, pictograms, hazard statements (H-codes), and precautionary statements (P-codes)."
+    },
+    {
+      "@id": "soc:RegulatoryListEntry",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Regulatory List Affiliation",
+      "rdfs:comment": "Compliance flags for EU REACH SVHC, Annex XIV Authorisation, Annex XVII Restriction, RoHS, Stockholm POPs, TSCA, and Proposition 65."
+    },
+    {
+      "@id": "soc:PrioClassification",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Swedish KemI PRIO Classification",
+      "rdfs:comment": "Classification under Swedish Chemicals Agency criteria: Phase-out substance (Utfasningsämne) or Priority Risk-Reduction substance (Prioriterat riskminskningsämne)."
+    },
+    {
+      "@id": "soc:ToxicologicalProfile",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Toxicological Profile",
+      "rdfs:comment": "Peer-reviewed human health toxicity data from HSDB/PubChem and EPA CompTox covering carcinogenicity (IARC/NTP), mutagenicity, reprotoxicity, endocrine disruption, neurotoxicity, and occupational exposure limits."
+    },
+    {
+      "@id": "soc:EcotoxicologicalProfile",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Ecotoxicological Profile",
+      "rdfs:comment": "Environmental fate and ecotoxicity data from EPA ECOTOX and CompTox covering aquatic toxicity (fish, daphnia, algae), bioaccumulation (BCF, log Kow), persistence (half-life), and PBT/vPvB/PMT evaluations."
+    },
+    {
+      "@id": "soc:EmergencyHandling",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Safety, Emergency & Hygiene Handling",
+      "rdfs:comment": "Industrial hygiene guidelines from HSDB covering first aid, personal protective equipment (PPE), firefighting, accidental release containment, and storage incompatibilities."
+    },
+    {
+      "@id": "soc:SubstitutionGuidance",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Substitution Guidance & Safer Alternatives",
+      "rdfs:comment": "Functional use categories and green chemistry alternatives aligned with PRIO and RISCTOX substitution frameworks."
+    },
+    {
+      "@id": "soc:SourceProvenance",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Source Provenance & Synchronization Matrix",
+      "rdfs:comment": "Verification stamps and live reference links across the six core databases: ECHA CHEM, KemI PRIO, HSDB PubChem, EPA CompTox, EPA ECOTOX, and ISTAS RISCTOX."
+    },
+    {
+      "@id": "soc:casNumber",
+      "@type": "rdfs:Property",
+      "rdfs:label": "CAS Registry Number",
+      "rdfs:domain": "soc:ChemicalIdentifier",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "soc:ecNumber",
+      "@type": "rdfs:Property",
+      "rdfs:label": "EC / EINECS Number",
+      "rdfs:domain": "soc:ChemicalIdentifier",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "soc:dtxsid",
+      "@type": "rdfs:Property",
+      "rdfs:label": "EPA CompTox Substance Identifier",
+      "rdfs:domain": "soc:ChemicalIdentifier",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "soc:pubchemCid",
+      "@type": "rdfs:Property",
+      "rdfs:label": "PubChem Compound ID",
+      "rdfs:domain": "soc:ChemicalIdentifier",
+      "rdfs:range": "xsd:integer"
+    },
+    {
+      "@id": "soc:concernCategory",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Concern Category Tag",
+      "rdfs:domain": "soc:SubstanceOfConcern",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "soc:isSvhc",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Is REACH SVHC Candidate",
+      "rdfs:domain": "soc:RegulatoryListEntry",
+      "rdfs:range": "xsd:boolean"
+    },
+    {
+      "@id": "soc:prioLevel",
+      "@type": "rdfs:Property",
+      "rdfs:label": "KemI PRIO Level",
+      "rdfs:domain": "soc:PrioClassification",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "soc:iarcGroup",
+      "@type": "rdfs:Property",
+      "rdfs:label": "IARC Carcinogenicity Group",
+      "rdfs:domain": "soc:ToxicologicalProfile",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "soc:aquaticToxicityL50",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Aquatic LC50 96-hour",
+      "rdfs:domain": "soc:EcotoxicologicalProfile",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "cirpass:SubstanceOfConcern",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CIRPASS-2 Substance of Concern",
+      "rdfs:comment": "Substance of Concern definition conforming to EU Ecodesign for Sustainable Products Regulation (ESPR) Article 2(28) and Article 7 requirements for Digital Product Passports (DPP).",
+      "rdfs:subClassOf": "soc:SubstanceOfConcern"
+    },
+    {
+      "@id": "cirpass:esprCategory",
+      "@type": "rdfs:Property",
+      "rdfs:label": "ESPR Concern Category",
+      "rdfs:comment": "Legal classification under ESPR Article 2(28): REACH SVHC (Article 57), CLP Harmonised Hazard, Stockholm POP, or Circularity/Recycling Inhibitor.",
+      "rdfs:domain": "cirpass:SubstanceOfConcern",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "cirpass:concentrationThreshold",
+      "@type": "rdfs:Property",
+      "rdfs:label": "ESPR Reporting Threshold",
+      "rdfs:comment": "Regulatory concentration threshold (typically 0.1% w/w under REACH Art 33 / ESPR Art 7).",
+      "rdfs:domain": "cirpass:SubstanceOfConcern",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "cirpass:locationInProduct",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Location in Product Hierarchy",
+      "rdfs:comment": "Specific component, sub-assembly, or material fraction containing the substance.",
+      "rdfs:domain": "cirpass:SubstanceOfConcern",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "cirpass:recyclingImpact",
+      "@type": "rdfs:Property",
+      "rdfs:label": "Recycling & Circularity Impact",
+      "rdfs:comment": "Adverse impact on mechanical recycling, circular material contamination, or specialized extraction requirement under ESPR Article 7(5)(a).",
+      "rdfs:domain": "cirpass:SubstanceOfConcern",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "cirpass:dismantlingInstructions",
+      "@type": "rdfs:Property",
+      "rdfs:label": "End-of-Life Dismantling Instructions",
+      "rdfs:comment": "Mandatory instructions for professional recyclers and dismantlers to isolate or decontaminate components containing the substance under ESPR Article 7(5)(b).",
+      "rdfs:domain": "cirpass:SubstanceOfConcern",
+      "rdfs:range": "xsd:string"
+    },
+    {
+      "@id": "cirpass:scipNumber",
+      "@type": "rdfs:Property",
+      "rdfs:label": "SCIP Notification Identifier",
+      "rdfs:comment": "Reference to the ECHA SCIP database notification dossier for the article.",
+      "rdfs:domain": "cirpass:SubstanceOfConcern",
+      "rdfs:range": "xsd:string"
+    }
+  ]
+}

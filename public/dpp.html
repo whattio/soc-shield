@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>whatt.io // DPP Chemical Health Dossier</title>
+  <meta name="description" content="Digital Product Passport (DPP) Chemical Health Dossier & Substances of Concern Declaration under EU ESPR 2024/1781.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tron.css?v=3.2">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <style>
+    body {
+      background: #030712;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    body.is-embedded {
+      background: transparent;
+      padding: 12px;
+      min-height: auto;
+    }
+    .dpp-container {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(10, 16, 28, 0.95);
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.12), inset 0 0 15px rgba(0, 240, 255, 0.05);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      position: relative;
+    }
+    .is-embedded .dpp-container {
+      max-width: 100%;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.08);
+    }
+    .dpp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-dim);
+      background: rgba(3, 7, 18, 0.8);
+    }
+    .dpp-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dpp-logo {
+      height: 24px;
+      width: auto;
+    }
+    .dpp-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .dpp-title strong {
+      color: var(--tron-cyan);
+    }
+    .dpp-content {
+      padding: 24px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 768px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .verdict-box {
+      background: rgba(10, 20, 36, 0.85);
+      border: 1px solid var(--border-dim);
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dim);
+    }
+    .pdt-preview-drawer {
+      display: none;
+      margin-top: 16px;
+      background: #02040a;
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .pdt-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--tron-cyan);
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .copy-toast {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--tron-green);
+      color: #030712;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+      z-index: 1000;
+    }
+    .tag-pill {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap !important;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .data-table th, .data-table td {
+      vertical-align: middle;
+    }
+    .col-threshold {
+      white-space: nowrap !important;
+      min-width: 130px;
+      width: 140px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dpp-container">
+    <!-- Header -->
+    <div class="dpp-header">
+      <div class="dpp-brand-group">
+        <img src="/assets/soc_app_icon.jpg" alt="SOC" style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-cyan);">
+        <span class="dpp-title">
+          <strong>whatt.io</strong> // DPP Chemical Health Dossier
+        </span>
+      </div>
+      <div id="header-right-actions">
+        <a href="/" class="tron-btn" style="padding: 4px 12px; font-size: 11px;" id="btn-full-portal">
+          OPEN SOC PORTAL &nearr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dpp-content" id="dpp-content-area">
+      <div id="loading-spinner" style="text-align: center; padding: 48px 0; font-family: var(--font-mono); color: var(--tron-cyan);">
+        <div class="spinner" style="margin: 0 auto 16px;"></div>
+        INITIALIZING CIRPASS-2 PASSPORT QUERY...
+      </div>
+
+      <div id="error-view" style="display: none; text-align: center; padding: 48px 24px;">
+        <h3 style="color: var(--tron-crimson); font-family: var(--font-mono); margin-bottom: 12px;">PRODUCT PASSPORT NOT FOUND</h3>
+        <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto 20px;" id="error-message">
+          The requested product or URI has not been associated with a chemical disclosure profile yet.
+        </p>
+        <a href="/" class="tron-btn tron-btn-primary">SEARCH SOC DATABASE</a>
+      </div>
+
+      <div id="dpp-details-view" style="display: none;">
+        
+        <!-- Header Info -->
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+          <div>
+            <h2 id="product-display-name" style="font-size: 22px; font-weight: 700; color: #fff; margin: 0 0 6px;">Product Name</h2>
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--tron-cyan);" id="product-brand-line">Brand // Category</div>
+          </div>
+          <div id="product-espr-tag">
+            <span class="tag-pill tag-svhc" style="font-size: 11px; padding: 4px 10px;">ESPR 2024/1781</span>
+          </div>
+        </div>
+
+        <!-- Meta Grid -->
+        <div class="meta-grid">
+          <table class="data-table" style="margin: 0;">
+            <tr>
+              <th style="width: 32%;">Product URI</th>
+              <td><a id="product-uri-link" href="#" target="_blank" style="color: var(--tron-cyan); word-break: break-all;">https://whatt.io/...</a></td>
+            </tr>
+            <tr>
+              <th>Manufacturer</th>
+              <td id="product-manufacturer">N/A</td>
+            </tr>
+            <tr>
+              <th>Category</th>
+              <td id="product-category">General</td>
+            </tr>
+            <tr>
+              <th>GTIN / Barcode</th>
+              <td id="product-gtin" style="font-family: var(--font-mono);">N/A</td>
+            </tr>
+          </table>
+
+          <div class="verdict-box">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 6px;">
+              EU ESPR COMPLIANCE VERDICT
+            </div>
+            <div id="product-verdict" style="font-size: 16px; font-weight: 700; font-family: var(--font-mono); color: var(--tron-amber); margin-bottom: 8px;">
+              DISCLOSURE_REQUIRED
+            </div>
+            <div style="font-size: 12px; color: var(--text-secondary);" id="product-soc-stats">
+              Declared Substances of Concern: <strong>0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Substances Table -->
+        <h4 style="font-size: 13px; color: var(--tron-cyan); font-family: var(--font-mono); letter-spacing: 1px; margin: 24px 0 12px; display: flex; align-items: center; justify-content: space-between;">
+          <span>DECLARED SUBSTANCES OF CONCERN &amp; COMPONENTS</span>
+          <span id="badge-total-socs" style="font-size: 11px; color: var(--text-muted);">0 DETECTED</span>
+        </h4>
+        
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="soc-table">
+            <thead>
+              <tr>
+                <th>Substance Name / CAS</th>
+                <th>Component Location</th>
+                <th>Material</th>
+                <th>Concentration</th>
+                <th class="col-threshold">Threshold</th>
+                <th>Dismantling / WEEE Instructions</th>
+              </tr>
+            </thead>
+            <tbody id="soc-table-body">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <a id="btn-export-cirpass" href="#" target="_blank" class="tron-btn tron-btn-primary" style="padding: 6px 14px; font-size: 11px;">
+            📥 CIRPASS-2 JSON-LD
+          </a>
+          <a id="btn-export-whattio" href="#" target="_blank" class="tron-btn" style="padding: 6px 14px; font-size: 11px; color: var(--tron-cyan); border-color: var(--tron-cyan);">
+            📋 whatt.io DPP v2 JSON
+          </a>
+          <a id="btn-visit-core" href="#" target="_blank" class="tron-btn" style="padding: 6px 14px; font-size: 11px;">
+            🔗 OPEN IN whatt.io CORE &nearr;
+          </a>
+          <button class="tron-btn" style="padding: 6px 14px; font-size: 11px; color: var(--tron-green); border-color: var(--tron-green);" onclick="togglePdtDrawer()">
+            ⚡ PDT PAYLOAD FOR whatt.io
+          </button>
+        </div>
+
+        <!-- PDT Copy Drawer -->
+        <div class="pdt-preview-drawer" id="pdt-drawer">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--tron-green);">
+              PRODUCT DATA TEMPLATE (PDT) JSON PAYLOAD
+            </span>
+            <button class="tron-btn" style="padding: 3px 10px; font-size: 10px;" onclick="copyPdtJson()">
+              COPY JSON
+            </button>
+          </div>
+          <pre class="pdt-code" id="pdt-json-code">// Loading PDT structure...</pre>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copy-toast">
+    ✓ COPIED TO CLIPBOARD
+  </div>
+
+  <script>
+    // Extract identifier from URL
+    // Supports: /dpp/:id, /passport/:id, ?id=..., ?uri=..., or #...
+    function getIdentifier() {
+      const url = new URL(window.location.href);
+      const queryId = url.searchParams.get('id') || url.searchParams.get('uri') || url.searchParams.get('p');
+      if (queryId) return queryId;
+
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      if (pathParts.length >= 2 && (pathParts[0] === 'dpp' || pathParts[0] === 'passport')) {
+        return decodeURIComponent(pathParts.slice(1).join('/'));
+      }
+
+      if (window.location.hash) {
+        return window.location.hash.replace(/^#/, '');
+      }
+
+      return null;
+    }
+
+    const isEmbedded = new URL(window.location.href).searchParams.get('embed') === 'true';
+    if (isEmbedded) {
+      document.body.classList.add('is-embedded');
+      document.getElementById('header-right-actions').style.display = 'none';
+    }
+
+    let loadedProduct = null;
+    let loadedPdtPayload = null;
+
+    async function loadPassport() {
+      const identifier = getIdentifier();
+      if (!identifier) {
+        showError('No product identifier provided in the URL. Example: /dpp/2791 or /dpp/outdoor-expedition-parka-gtx');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/products/${encodeURIComponent(identifier)}`);
+        const data = await res.json();
+
+        if (!data.success || !data.product) {
+          showError(data.error || `Could not find chemical passport for '${identifier}'.`);
+          return;
+        }
+
+        renderProduct(data.product, data.cirpass_jsonld);
+      } catch (err) {
+        showError('Failed to communicate with the SoC passport engine: ' + err.message);
+      }
+    }
+
+    function renderProduct(p, cirpassJsonLd) {
+      loadedProduct = p;
+      document.getElementById('loading-spinner').style.display = 'none';
+      document.getElementById('error-view').style.display = 'none';
+      document.getElementById('dpp-details-view').style.display = 'block';
+
+      document.title = `${p.product_name} // DPP Chemical Health Dossier - whatt.io`;
+      document.getElementById('product-display-name').textContent = p.product_name;
+      document.getElementById('product-brand-line').textContent = `${p.brand_name || 'Generic Brand'} // ${p.product_category || 'General'}`;
+
+      const linkEl = document.getElementById('product-uri-link');
+      linkEl.textContent = p.product_uri;
+      linkEl.href = p.product_uri;
+
+      document.getElementById('product-manufacturer').textContent = p.manufacturer || 'N/A';
+      document.getElementById('product-category').textContent = p.product_category || 'N/A';
+      document.getElementById('product-gtin').textContent = p.gtin || 'N/A';
+
+      // Verdict
+      const verdictEl = document.getElementById('product-verdict');
+      verdictEl.textContent = p.compliance_verdict || 'PENDING_ASSESSMENT';
+      if (p.compliance_verdict === 'CLEAN' || p.compliance_verdict === 'COMPLIANT_ZERO_SOC') {
+        verdictEl.style.color = 'var(--tron-green)';
+      } else {
+        verdictEl.style.color = 'var(--tron-amber)';
+      }
+
+      const totalSocs = (p.substances || []).length;
+      document.getElementById('product-soc-stats').innerHTML = `Declared Substances of Concern: <strong>${totalSocs}</strong>`;
+      document.getElementById('badge-total-socs').textContent = `${totalSocs} DETECTED`;
+
+      // Export Links
+      document.getElementById('btn-export-cirpass').href = `/api/products/${encodeURIComponent(p.product_uri)}/export?format=cirpass`;
+      document.getElementById('btn-export-whattio').href = `/api/products/${encodeURIComponent(p.product_uri)}/export?format=whattio`;
+      document.getElementById('btn-visit-core').href = p.product_uri;
+
+      // Render Table
+      const tbody = document.getElementById('soc-table-body');
+      tbody.innerHTML = '';
+
+      if (totalSocs === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--tron-green); padding: 24px; font-family: var(--font-mono);">✓ ZERO SUBSTANCES OF CONCERN DECLARED — 100% CLEAN MATERIAL PROFILE</td></tr>`;
+      } else {
+        p.substances.forEach(s => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>
+              <strong>${s.preferred_name}</strong><br>
+              <span style="font-family: var(--font-mono); font-size: 10px; color: var(--tron-cyan);">CAS ${s.cas_number}</span>
+              ${s.ec_number ? `<span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-left: 6px;">EC ${s.ec_number}</span>` : ''}
+            </td>
+            <td>${s.component_name || 'Assembly'}</td>
+            <td>${s.material_type || 'N/A'}</td>
+            <td style="font-family: var(--font-mono); font-weight: 700; color: var(--tron-amber);">${s.concentration_w_w}% w/w</td>
+            <td class="col-threshold">
+              <span class="tag-pill ${s.threshold_exceeded ? 'tag-svhc' : 'tag-default'}">
+                ${s.threshold_exceeded ? 'EXCEEDS 0.1%' : 'TRACE (<0.1%)'}
+              </span>
+            </td>
+            <td style="font-size: 11px; color: var(--text-secondary); max-width: 240px;">
+              ${s.cirpass_dpp?.dismantling_instructions || 'Standard WEEE disposal'}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Compile PDT Structure for whatt.io core
+      loadedPdtPayload = {
+        template_name: "Substances of Concern & Chemical Safety",
+        espr_standard: "ESPR 2024/1781 Article 7",
+        product_uri: p.product_uri,
+        product_name: p.product_name,
+        compliance_verdict: p.compliance_verdict,
+        total_soc_count: totalSocs,
+        requires_dismantling: (p.substances || []).some(s => s.cirpass_dpp?.dismantling_required),
+        dossier_url: `${window.location.origin}/dpp/${encodeURIComponent(p.product_uri.split('/').pop() || p.id)}`,
+        cirpass_jsonld_url: `${window.location.origin}/api/products/${encodeURIComponent(p.product_uri)}/export?format=cirpass`,
+        declared_substances: (p.substances || []).map(s => ({
+          name: s.preferred_name,
+          cas: s.cas_number,
+          component: s.component_name,
+          material: s.material_type,
+          concentration_pct: s.concentration_w_w,
+          exceeds_threshold: s.threshold_exceeded,
+          dismantling: s.cirpass_dpp?.dismantling_instructions || "Standard processing"
+        })),
+        audit_timestamp: new Date().toISOString()
+      };
+
+      document.getElementById('pdt-json-code').textContent = JSON.stringify(loadedPdtPayload, null, 2);
+    }
+
+    function showError(msg) {
+      document.getElementById('loading-spinner').style.display = 'none';
+      document.getElementById('error-view').style.display = 'block';
+      document.getElementById('error-message').textContent = msg;
+    }
+
+    function togglePdtDrawer() {
+      const drawer = document.getElementById('pdt-drawer');
+      drawer.style.display = drawer.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function copyPdtJson() {
+      if (!loadedPdtPayload) return;
+      navigator.clipboard.writeText(JSON.stringify(loadedPdtPayload, null, 2));
+      showToast('✓ COPIED PDT JSON');
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('copy-toast');
+      t.textContent = text;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2500);
+    }
+
+    window.addEventListener('DOMContentLoaded', loadPassport);
+  </script>
+</body>
+</html>

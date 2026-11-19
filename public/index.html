@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>whatt.io // Substances of Concern (SoC) Intelligence Database</title>
+  <meta name="description" content="Open multi-database platform for Substances of Concern (SoC) harmonizing ECHA CHEM, KemI PRIO, NIH HSDB, EPA CompTox, EPA ECOTOX, and ISTAS RISCTOX with open REST API and MCP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tron.css?v=5.2.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+
+  <!-- =========================================================================
+       CRITICAL WHATT.IO SINGLE SIGN-ON & REGISTER MODAL STYLES (STANDARDS V2 API)
+       Embedded directly to prevent any CDN/browser cache styling failures.
+       ========================================================================= -->
+  <style id="whattio-auth-critical">
+    .whattio-auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: whattioFadeIn 0.2s ease-out forwards;
+      box-sizing: border-box;
+    }
+    @keyframes whattioFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .whattio-auth-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: #090f1d;
+      background: linear-gradient(145deg, rgba(13, 23, 46, 0.98), rgba(6, 12, 26, 0.98));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.25), 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+      border-radius: 14px;
+      padding: 28px 24px 22px;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      animation: whattioScaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      box-sizing: border-box;
+    }
+    @keyframes whattioScaleUp {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .whattio-auth-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      padding: 0;
+    }
+    .whattio-auth-close-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+      color: #fca5a5;
+      transform: rotate(90deg);
+    }
+    .whattio-auth-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .whattio-auth-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6));
+    }
+    .whattio-auth-title {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      font-family: inherit;
+    }
+    .whattio-auth-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+    .whattio-auth-tabs {
+      display: flex;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+    .whattio-tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .whattio-tab-btn:hover {
+      color: #ffffff;
+    }
+    .whattio-tab-btn.active {
+      background: rgba(0, 240, 255, 0.18);
+      color: #00f0ff;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+    }
+    .whattio-auth-alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .whattio-auth-alert.error {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .whattio-auth-alert.success {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .whattio-auth-alert.info {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: rgba(0, 240, 255, 0.45);
+      color: #7dd3fc;
+    }
+    .whattio-auth-note {
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 2px solid #00f0ff;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 4px 0 2px 0;
+    }
+    .whattio-auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .whattio-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .whattio-form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #cbd5e1;
+    }
+    .whattio-form-group label small {
+      color: #64748b;
+      text-transform: none;
+      font-weight: 400;
+    }
+    .whattio-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .whattio-auth-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 7px;
+      padding: 10px 13px;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .whattio-auth-input:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+      background: rgba(15, 23, 42, 1);
+    }
+    .whattio-auth-input::placeholder {
+      color: #475569;
+    }
+    .whattio-pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .whattio-pwd-wrap .whattio-auth-input {
+      padding-right: 40px;
+    }
+    .whattio-pwd-toggle {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .whattio-pwd-toggle:hover {
+      color: #00f0ff;
+    }
+    .whattio-auth-btn-primary {
+      margin-top: 6px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(0, 163, 255, 0.35));
+      border: 1px solid #00f0ff;
+      color: #00f0ff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.8px;
+      padding: 12px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .whattio-auth-btn-primary:hover:not(:disabled) {
+      background: #00f0ff;
+      color: #040914;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      transform: translateY(-1px);
+    }
+    .whattio-auth-btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .whattio-spinner {
+      display: inline-block;
+      animation: whattioSpin 1s linear infinite;
+    }
+    @keyframes whattioSpin {
+      to { transform: rotate(360deg); }
+    }
+    .whattio-auth-footer-prompt {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+    .whattio-text-link {
+      background: transparent;
+      border: none;
+      color: #00f0ff;
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .whattio-text-link:hover {
+      color: #38bdf8;
+    }
+    .whattio-auth-subfooter {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .whattio-guest-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 0.18s;
+      padding: 4px 8px;
+    }
+    .whattio-guest-btn:hover {
+      color: #cbd5e1;
+    }
+    .whattio-auth-policy {
+      font-size: 0.72rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       STAGE 1: TRON CHEMISTRY SPLASH SCREEN (ATMOSPHERIC MOLECULAR MATRIX)
+       ========================================================================= -->
+  <div class="tron-splash-overlay" id="tron-splash-screen">
+    <!-- 3D Molecular Simulation Canvas -->
+    <canvas id="tron-splash-canvas" class="splash-canvas"></canvas>
+    
+    <!-- Ambient Tron Overlays -->
+    <div class="splash-scanline"></div>
+    <div class="splash-horizon-beam"></div>
+    <div class="splash-grid-floor"></div>
+
+    <!-- Central Splash Stage -->
+    <div class="splash-stage">
+      
+      <!-- Top Brand Capsule -->
+      <div class="splash-brand-capsule">
+        <img src="assets/whattio_logo.svg" alt="whatt.io" class="splash-logo">
+        <span class="splash-brand-divider"></span>
+        <span class="splash-brand-tag">QUANTUM CHEMICAL INTELLIGENCE CORE</span>
+      </div>
+
+      <!-- Hero Cyber Molecular Crest & Title -->
+      <div class="splash-hero-group">
+        <div class="splash-crest-container">
+          <div class="splash-crest-hex">
+            <img src="assets/favicon.svg" alt="Substances of Concern" class="splash-crest-img">
+          </div>
+          <div class="splash-crest-rings">
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+          </div>
+        </div>
+
+        <h1 class="splash-title">
+          SUBSTANCES <span class="title-neon">OF CONCERN</span>
+        </h1>
+        <div class="splash-subheading">
+          QUANTUM CHEMICAL INTELLIGENCE CORE
+        </div>
+        <p class="splash-descriptor">
+          Autonomous Molecular Reasoning &bull; Multi-Regional Risk Mapping &bull; CIRPASS-2 DPP Compliance Architecture
+        </p>
+      </div>
+
+      <!-- Atmospheric Telemetry Stream (Live Pods) -->
+      <div class="splash-telemetry-strip">
+        <div class="splash-tele-pod">
+          <span class="tele-icon">⚛</span>
+          <div class="tele-info">
+            <span class="tele-val">2,747</span>
+            <span class="tele-lbl">REGULATED COMPOUNDS</span>
+          </div>
+        </div>
+        <div class="splash-tele-pod">
+          <span class="tele-icon">🛡️</span>
+          <div class="tele-info">
+            <span class="tele-val">3 TIERS</span>
+            <span class="tele-lbl">PROJECT SOC-SHIELD</span>
+          </div>
+        </div>
+        <div class="splash-tele-pod">
+          <span class="tele-icon">📅</span>
+          <div class="tele-info">
+            <span class="tele-val">v2026.12-official</span>
+            <span class="tele-lbl">SYNCED DEC 7, 2026</span>
+          </div>
+        </div>
+        <div class="splash-tele-pod">
+          <span class="tele-icon">⚡</span>
+          <div class="tele-info">
+            <span class="tele-val">MCP &amp; REST</span>
+            <span class="tele-lbl">AI AGENT ENGINE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory Feeds Ticker -->
+      <div class="splash-feeds-bar">
+        <span class="feeds-label">MONITORED REGISTRIES:</span>
+        <span class="feed-pill">🇪🇺 ECHA REACH SVHC (Batch 31)</span>
+        <span class="feed-pill">🇸🇪 KemI PRIO Phase-Out</span>
+        <span class="feed-pill">🇺🇸 California Prop 65</span>
+        <span class="feed-pill">🇺🇸 US EPA CompTox / ECOTOX</span>
+        <span class="feed-pill">🌿 CIRPASS-2 / ESPR</span>
+      </div>
+
+      <!-- Main Action Call to Enter -->
+      <div class="splash-action-block">
+        <button class="splash-enter-btn" id="btn-splash-enter" onclick="enterSystemFromSplash()">
+          <span class="btn-icon">⏣</span>
+          <span class="btn-text">INITIALIZE SUBSTANCES OF CONCERN MATRIX &rarr;</span>
+        </button>
+        
+        <div class="splash-enter-subtext">
+          <span>PRESS <code>[ENTER]</code> OR CLICK TO LAUNCH DATABASE</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Left System Info & Audio/Visual Status -->
+    <div class="splash-footer-telemetry">
+      <span>SYSTEM: ONLINE // LATENCY: &lt;1ms // TRON HUD ENGINE: READY</span>
+      <span class="splash-skip-link" onclick="enterSystemFromSplash()">DIRECT ACCESS &rarr;</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       WHATT.IO OFFICIAL SINGLE SIGN-ON & REGISTER MODAL (API v2 STANDARD)
+       ========================================================================= -->
+  <div class="whattio-auth-overlay" id="whattio-auth-modal" style="display: none;" onclick="handleWhattAuthBackdropClick(event)">
+    <div class="whattio-auth-card" onclick="event.stopPropagation()">
+      <!-- Prominent close button (Always accessible) -->
+      <button type="button" class="whattio-auth-close-btn" onclick="closeAuthModal()" title="Close dialog (Esc)">✕</button>
+
+      <!-- Brand Header -->
+      <div class="whattio-auth-header">
+        <div class="whattio-auth-logo-badge">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+            <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" stroke="#00f0ff" stroke-width="2" fill="rgba(0, 240, 255, 0.12)"/>
+            <polygon points="20,8 32,15 32,25 20,32 8,25 8,15" stroke="#00f0ff" stroke-width="1.5" fill="rgba(0, 240, 255, 0.28)"/>
+            <circle cx="20" cy="20" r="4" fill="#00f0ff"/>
+          </svg>
+        </div>
+        <h3 class="whattio-auth-title">whatt.io Single Sign-On</h3>
+        <p class="whattio-auth-desc">Universal credentials for DPP Explorer, Incendo &amp; intelligence platforms</p>
+      </div>
+
+      <!-- Segmented Tab Navigation: Sign In vs Create Account -->
+      <div class="whattio-auth-tabs">
+        <button type="button" class="whattio-tab-btn active" id="whatt-tab-login" onclick="switchWhattAuthTab('login')">
+          <span>🔑 SIGN IN</span>
+        </button>
+        <button type="button" class="whattio-tab-btn" id="whatt-tab-register" onclick="switchWhattAuthTab('register')">
+          <span>✨ CREATE ACCOUNT</span>
+        </button>
+      </div>
+
+      <!-- Inline Dynamic Alert / Status Container -->
+      <div class="whattio-auth-alert" id="whatt-auth-alert" style="display: none;"></div>
+
+      <!-- TAB 1: LOGIN FORM (Standard whatt.io v2: email, password) -->
+      <form class="whattio-auth-form" id="whatt-form-login" onsubmit="handleWhattLoginSubmit(event)">
+        <div class="whattio-form-group">
+          <label for="whatt-login-email">Email Address</label>
+          <input type="email" id="whatt-login-email" class="whattio-auth-input" placeholder="name@company.com" required autocomplete="email">
+        </div>
+
+        <div class="whattio-form-group">
+          <div class="whattio-label-row">
+            <label for="whatt-login-password">Password</label>
+          </div>
+          <div class="whattio-pwd-wrap">
+            <input type="password" id="whatt-login-password" class="whattio-auth-input" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="whattio-pwd-toggle" onclick="toggleWhattPwd('whatt-login-password', this)" title="Show/hide password">👁</button>
+          </div>
+        </div>
+
+        <button type="submit" class="whattio-auth-btn-primary" id="whatt-submit-login">
+          <span class="whattio-spinner" id="whatt-spinner-login" style="display: none;">⟳</span>
+          <span id="whatt-text-login">SIGN IN WITH WHATT.IO &rarr;</span>
+        </button>
+
+        <div class="whattio-auth-footer-prompt">
+          <span>Don't have an account? <button type="button" class="whattio-text-link" onclick="switchWhattAuthTab('register')">Create one for free</button></span>
+        </div>
+      </form>
+
+      <!-- TAB 2: REGISTER FORM (Standard whatt.io v2: name, email, password, password_confirmation) -->
+      <form class="whattio-auth-form" id="whatt-form-register" style="display: none;" onsubmit="handleWhattRegisterSubmit(event)">
+        <div class="whattio-form-group">
+          <label for="whatt-reg-name">Full Name</label>
+          <input type="text" id="whatt-reg-name" class="whattio-auth-input" placeholder="Dr. Jane Doe" required autocomplete="name">
+        </div>
+
+        <div class="whattio-form-group">
+          <label for="whatt-reg-email">Work Email</label>
+          <input type="email" id="whatt-reg-email" class="whattio-auth-input" placeholder="jane@company.com" required autocomplete="email">
+        </div>
+
+        <div class="whattio-form-group">
+          <label for="whatt-reg-password">Password <small>(min 8 characters)</small></label>
+          <div class="whattio-pwd-wrap">
+            <input type="password" id="whatt-reg-password" class="whattio-auth-input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
+            <button type="button" class="whattio-pwd-toggle" onclick="toggleWhattPwd('whatt-reg-password', this)" title="Show/hide password">👁</button>
+          </div>
+        </div>
+
+        <div class="whattio-form-group">
+          <label for="whatt-reg-confirm">Confirm Password</label>
+          <div class="whattio-pwd-wrap">
+            <input type="password" id="whatt-reg-confirm" class="whattio-auth-input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
+            <button type="button" class="whattio-pwd-toggle" onclick="toggleWhattPwd('whatt-reg-confirm', this)" title="Show/hide password">👁</button>
+          </div>
+        </div>
+
+        <div class="whattio-auth-note">
+          ✉️ <strong>Email Activation Required:</strong> whatt.io will send a confirmation link to your email. You must click that link in your inbox before signing in.
+        </div>
+
+        <button type="submit" class="whattio-auth-btn-primary" id="whatt-submit-register">
+          <span class="whattio-spinner" id="whatt-spinner-register" style="display: none;">⟳</span>
+          <span id="whatt-text-register">CREATE WHATT.IO ACCOUNT &rarr;</span>
+        </button>
+
+        <div class="whattio-auth-footer-prompt">
+          <span>Already registered? <button type="button" class="whattio-text-link" onclick="switchWhattAuthTab('login')">Sign in here</button></span>
+        </div>
+      </form>
+
+      <!-- Trust & Direct Access Footer -->
+      <div class="whattio-auth-subfooter">
+        <button type="button" class="whattio-guest-btn" onclick="closeAuthModal()">
+          <span>Continue as Guest / Direct Access &rarr;</span>
+        </button>
+        <div class="whattio-auth-policy">
+          <span>100% Free Forever &bull; Official whatt.io Ecosystem SSO &bull; Standard v2 API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Telemetry Header -->
+  <header class="telemetry-header">
+    <div class="container">
+      <!-- Upper Utility Bar: AI Agent Intention (Upper Left) & Reference Databases (Upper Right) -->
+      <div class="header-utility-bar">
+        <div class="header-ai-intent" id="header-ai-intent" title="Primary design objective: Architected for AI agents specialized in chemistry and substances of concern (SoC) via MCP and REST.">
+          <span class="ai-intent-pill" style="cursor: pointer;" onclick="openTronSplash()" title="Launch Substances of Concern Start Screen">
+            <span class="ai-intent-pulse"></span>
+            <span class="ai-intent-title">AI AGENT TARGET</span>
+          </span>
+          <span class="ai-intent-desc">
+            <span class="ai-intent-highlight">Primary Intention:</span> Built for <strong>AI agents specialized in chemistry &amp; substances of concern</strong>.
+          </span>
+          <button class="ai-intent-link" onclick="openTronSplash()" style="background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe; cursor: pointer;" title="Launch Substances of Concern Start Screen">START SCREEN &rarr;</button>
+          <a href="#dev-section-mcp" class="ai-intent-link" onclick="if(window.switchView){window.switchView('developer');}return false;" title="Jump to Developer Hub &amp; MCP Integration">MCP &amp; REST &rarr;</a>
+        </div>
+
+        <!-- Data Provenance & Snapshot Status Badge -->
+        <div class="header-provenance-badge" id="header-provenance-pill" onclick="openProvenanceModal()" title="Click to view full Multi-API Data Provenance, Snapshot Dates &amp; Regulatory Versions">
+          <span class="prov-pulse-dot"></span>
+          <span class="prov-label">SNAPSHOT:</span>
+          <span class="prov-version" id="header-prov-version">v2026.12-official</span>
+          <span class="prov-divider">/</span>
+          <span class="prov-synced" id="header-prov-date">SYNCED DEC 7, 2026</span>
+          <span class="prov-info-icon">ℹ️</span>
+        </div>
+
+        <div class="header-db-references" id="header-db-refs">
+          <span class="ref-label">REF DATABASES:</span>
+          <a href="https://echa.europa.eu/candidate-list-table" target="_blank" rel="noopener" class="ref-pill" title="European Chemicals Agency - REACH SVHC &amp; Authorisation Lists (EU)">
+            <span class="ref-flag">🇪🇺</span> ECHA CHEM
+          </a>
+          <a href="https://www.kemi.se/prio-start" target="_blank" rel="noopener" class="ref-pill" title="Swedish Chemicals Agency - Substitution &amp; Prioritisation Guide (SE)">
+            <span class="ref-flag">🇸🇪</span> KemI PRIO
+          </a>
+          <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener" class="ref-pill" title="NIH NLM - PubChem / Hazardous Substances Data Bank (US)">
+            <span class="ref-flag">🇺🇸</span> PubChem/HSDB
+          </a>
+          <a href="https://comptox.epa.gov/dashboard/" target="_blank" rel="noopener" class="ref-pill" title="US EPA - CompTox DTXSID Chemical Registry (US)">
+            <span class="ref-flag">🇺🇸</span> EPA CompTox
+          </a>
+          <a href="https://cfpub.epa.gov/ecotox/" target="_blank" rel="noopener" class="ref-pill" title="US EPA - ECOTOX Aquatic &amp; Ecological Benchmarks (US)">
+            <span class="ref-flag">🇺🇸</span> EPA ECOTOX
+          </a>
+          <a href="https://risctox.istas.net/" target="_blank" rel="noopener" class="ref-pill" title="ISTAS - RISCTOX Occupational Health &amp; Risks Database">
+            <span class="ref-flag">🌐</span> RISCTOX
+          </a>
+          <a href="https://environment.ec.europa.eu/topics/circular-economy/ecodesign-sustainable-products-regulation_en" target="_blank" rel="noopener" class="ref-pill ref-pill-espr" title="EU Ecodesign for Sustainable Products Regulation (ESPR) - CIRPASS-2 DPP Standards">
+            <span class="ref-flag">🌿</span> CIRPASS-2 / ESPR
+          </a>
+        </div>
+      </div>
+
+      <div class="header-top">
+        <div class="brand-section">
+          <a href="/" class="brand-link" title="whatt.io">
+            <img src="assets/whattio_logo.svg" alt="whatt.io" class="whattio-logo-img">
+          </a>
+          <div class="app-title-group">
+            <h1><span>SOC</span> // SUBSTANCES OF CONCERN INTELLIGENCE</h1>
+            <div class="subtitle">OPEN CHEMICAL REGULATORY, TOXICOLOGY &amp; SUBSTITUTION REPOSITORY</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="tron-btn tron-btn-primary" id="btn-open-enrich">
+            <span>+</span> INGEST CHEMICAL
+          </button>
+          <button class="tron-btn" id="btn-open-compliance">
+            <span>🛡</span> BOM COMPLIANCE AUDIT
+          </button>
+          <button class="tron-btn" id="btn-export-json">
+            <span>⬇</span> EXPORT JSON
+          </button>
+          <button class="tron-btn" id="btn-export-csv">
+            <span>⬇</span> EXPORT CSV
+          </button>
+          <button class="tron-btn" id="btn-open-mcp">
+            <span>⚡</span> MCP &amp; API
+          </button>
+
+          <!-- Authentication State Trigger (Hidden in Standalone Mode) -->
+          <button class="tron-btn tron-btn-auth" id="btn-header-auth" style="display: none;" onclick="openAuthModal('login')">
+            <span>🔑</span> SIGN IN / REGISTER
+          </button>
+
+          <!-- User Profile Chip (Logged In) -->
+          <div class="header-user-chip" id="header-user-chip" style="display: none;" onclick="toggleUserDropdown(event)">
+            <div class="user-chip-avatar" id="chip-user-avatar">U</div>
+            <div class="user-chip-info">
+              <span class="user-chip-name" id="chip-user-name">User</span>
+              <span class="user-chip-tier">FREE PASS</span>
+            </div>
+            <span class="user-chip-arrow">▾</span>
+
+            <!-- User Profile Dropdown Menu -->
+            <div class="user-dropdown-menu" id="user-profile-dropdown" style="display: none;" onclick="event.stopPropagation()">
+              <div class="user-dropdown-header">
+                <div class="user-drop-avatar" id="drop-user-avatar">U</div>
+                <div class="user-drop-info">
+                  <div class="user-drop-name" id="drop-user-name">User Name</div>
+                  <div class="user-drop-email" id="drop-user-email">user@whatt.io</div>
+                  <div class="user-drop-company" id="drop-user-company">Organization</div>
+                </div>
+              </div>
+              <div class="user-dropdown-meta">
+                <div class="user-meta-row">
+                  <span class="meta-label">FOCUS / ROLE:</span>
+                  <span class="meta-val" id="drop-user-role">Compliance</span>
+                </div>
+                <div class="user-meta-row">
+                  <span class="meta-label">TEAM:</span>
+                  <span class="meta-val" id="drop-user-team">whatt.io</span>
+                </div>
+                <div class="user-meta-row">
+                  <span class="meta-label">TIER:</span>
+                  <span class="meta-val val-green">100% Free Verified Pass</span>
+                </div>
+              </div>
+              <div class="user-dropdown-actions">
+                <button type="button" class="user-drop-btn" id="btn-menu-audience" style="display: none;" onclick="openAudienceModal()">
+                  <span>📊</span> Audience Intelligence &amp; Leads
+                </button>
+                <a href="https://whatt.io" target="_blank" rel="noopener" class="user-drop-btn">
+                  <span>🌐</span> whatt.io Ecosystem &rarr;
+                </a>
+                <button type="button" class="user-drop-btn btn-logout" onclick="logoutUser()">
+                  <span>⏻</span> Sign Out
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HUD Metrics Display (Interactive Instant Filters) -->
+      <div class="hud-grid" id="hud-stats">
+        <div class="hud-metric active" data-filter-type="ALL" title="Filter: Show all substances (Reset filters)">
+          <div class="hud-label">Total Substances</div>
+          <div class="hud-val" id="stat-total">--</div>
+          <div class="hud-filter-hint"><span class="hud-filter-dot"></span> SHOW ALL</div>
+        </div>
+        <div class="hud-metric danger" data-filter-type="LIST" data-filter-val="SVHC" title="Filter: ECHA REACH SVHC Candidates (Article 57)">
+          <div class="hud-label">ECHA SVHC Candidates</div>
+          <div class="hud-val" id="stat-svhc">--</div>
+          <div class="hud-filter-hint"><span class="hud-filter-dot"></span> FILTER LIST</div>
+        </div>
+        <div class="hud-metric amber" data-filter-type="LIST" data-filter-val="PRIO_PHASE_OUT" title="Filter: KemI PRIO Phase-Out Substances">
+          <div class="hud-label">KemI PRIO Phase-Out</div>
+          <div class="hud-val" id="stat-prio">--</div>
+          <div class="hud-filter-hint"><span class="hud-filter-dot"></span> FILTER LIST</div>
+        </div>
+        <div class="hud-metric purple" data-filter-type="LIST" data-filter-val="PFAS" title="Filter: PFAS Forever Chemicals">
+          <div class="hud-label">PFAS Forever Chems</div>
+          <div class="hud-val" id="stat-pfas">--</div>
+          <div class="hud-filter-hint"><span class="hud-filter-dot"></span> FILTER LIST</div>
+        </div>
+        <div class="hud-metric danger" data-filter-type="LIST" data-filter-val="CMR" title="Filter: Carcinogens, Mutagens &amp; Reprotoxics (CMR 1A/1B)">
+          <div class="hud-label">Carcinogens (CMR)</div>
+          <div class="hud-val" id="stat-carc">--</div>
+          <div class="hud-filter-hint"><span class="hud-filter-dot"></span> FILTER LIST</div>
+        </div>
+        <div class="hud-metric" data-filter-type="LIST" data-filter-val="ROHS" title="Filter: EU RoHS Directive Restricted Substances">
+          <div class="hud-label">RoHS Restricted</div>
+          <div class="hud-val" id="stat-rohs">--</div>
+          <div class="hud-filter-hint"><span class="hud-filter-dot"></span> FILTER LIST</div>
+        </div>
+      </div>
+
+      <!-- View Switcher Bar -->
+      <div class="view-switcher-bar">
+        <button class="view-switch-btn active" id="view-switch-substances">
+          <span>⚛</span> SUBSTANCE DOSSIERS &amp; SEARCH
+        </button>
+        <button class="view-switch-btn" id="view-switch-products">
+          <span>📦</span> DPP PRODUCTS FLEET <span class="badge" id="dpp-products-count">5</span>
+        </button>
+        <button class="view-switch-btn" id="view-switch-developer">
+          <span>⚡</span> DEVELOPER &amp; MCP API
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    
+    <!-- =========================================================================
+         VIEW 1: SUBSTANCE DIRECTORY & SEARCH
+         ========================================================================= -->
+    <div id="view-substances">
+      <!-- Project: SOC-Shield Multi-Regional Chemical Risk Mapping -->
+      <section class="shield-lens-bar" id="shield-lens-bar">
+        <div class="shield-lens-header">
+          <div class="shield-title">
+            <span class="shield-icon">🛡️</span>
+            <span>SOC-SHIELD // MULTI-REGIONAL RISK MAPPING</span>
+            <button class="shield-prov-btn" onclick="openProvenanceModal()" title="Click to view full Multi-API Data Provenance, Snapshot Dates &amp; Regulatory Versions">
+              <span class="prov-pulse-dot"></span> SNAPSHOT v2026.12-official (SYNCED DEC 7, 2026) ℹ️
+            </button>
+          </div>
+          <div class="shield-subtitle">
+            Tiered chemical intelligence: <strong>Current Legal Necessity (EU)</strong>, <strong>Future R&amp;D Strategy (Sweden)</strong>, &amp; <strong>Regional Expansion (USA)</strong>
+          </div>
+        </div>
+
+        <div class="lens-switcher-grid">
+          <div class="lens-buttons">
+            <button class="lens-btn" id="lens-standard" data-lens="standard" title="Shows only items that are illegal or restricted in the EU">
+              <span class="lens-flag">🇪🇺</span>
+              <div class="lens-btn-text">
+                <span class="lens-name">STANDARD LENS</span>
+                <span class="lens-desc">Compliance Gate &bull; EU Red List</span>
+              </div>
+              <span class="lens-counter badge-legal" id="lens-count-standard">2,212</span>
+            </button>
+
+            <button class="lens-btn" id="lens-development" data-lens="development" title="Shows both EU violations and Swedish KemI PRIO Horizon warnings">
+              <span class="lens-flag">🇸🇪</span>
+              <div class="lens-btn-text">
+                <span class="lens-name">DEVELOPMENT LENS</span>
+                <span class="lens-desc">EU + SE KemI PRIO Horizon Watch</span>
+              </div>
+              <span class="lens-counter badge-strategic" id="lens-count-development">2,824</span>
+            </button>
+
+            <button class="lens-btn" id="lens-export" data-lens="export" title="Shows all the above plus California Prop 65 warning triggers">
+              <span class="lens-flag">🇺🇸</span>
+              <div class="lens-btn-text">
+                <span class="lens-name">GLOBAL EXPORT LENS</span>
+                <span class="lens-desc">EU + SE + USA Prop 65 Expansion</span>
+              </div>
+              <span class="lens-counter badge-regional" id="lens-count-export">3,356</span>
+            </button>
+
+            <button class="lens-btn active" id="lens-all" data-lens="all" title="View all tracked substances across all tiers">
+              <span class="lens-flag">🌐</span>
+              <div class="lens-btn-text">
+                <span class="lens-name">FULL CATALOG</span>
+                <span class="lens-desc">All Monitored Substances</span>
+              </div>
+              <span class="lens-counter badge-nominal" id="lens-count-all">2,747</span>
+            </button>
+          </div>
+
+          <!-- Severity Quick Toggles -->
+          <div class="severity-pills-bar">
+            <span class="severity-bar-label">SEVERITY RANKING:</span>
+            <button class="severity-pill pill-sev-2" data-severity="2" title="Filter Severity 2: Prohibited / Restricted in EU (REACH SVHC / RoHS / POPs)">
+              <span class="pill-dot dot-red"></span> Severity 2: Legal Risk (<span id="sev-count-2">2,212</span>)
+            </button>
+            <button class="severity-pill pill-sev-1-strat" data-alert-level="STRATEGIC" title="Filter Severity 1: Strategic Phase-Out (Swedish KemI PRIO)">
+              <span class="pill-dot dot-amber"></span> Severity 1: Strategic Risk (<span id="sev-count-strat">612</span>)
+            </button>
+            <button class="severity-pill pill-sev-1-reg" data-alert-level="REGIONAL" title="Filter Severity 1: Regional Warning (USA Prop 65 / TSCA)">
+              <span class="pill-dot dot-purple"></span> Severity 1: Regional Risk (<span id="sev-count-reg">532</span>)
+            </button>
+            <button class="severity-pill pill-sev-0" data-severity="0" title="Filter Severity 0: Safe / Nominal Benchmarks">
+              <span class="pill-dot dot-green"></span> Severity 0: Nominal (<span id="sev-count-0">1,054</span>)
+            </button>
+            <button class="severity-pill pill-reset" id="btn-reset-shield-filters" title="Reset all lens and severity filters">
+              ✖ CLEAR FILTERS
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Controls -->
+      <section class="search-controls">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="SEARCH BY CHEMICAL NAME, CAS REGISTRY NUMBER (e.g. 71-43-2), EC NUMBER, OR FORMULA..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="filter-chips" id="filter-chips">
+          <button class="filter-chip active" data-category="ALL">ALL SUBSTANCES</button>
+          <button class="filter-chip" data-category="CIRPASS_ESPR" style="border-color: var(--tron-green); color: var(--tron-green);">CIRPASS-2 / ESPR</button>
+          <button class="filter-chip" data-category="SVHC">REACH SVHC</button>
+          <button class="filter-chip" data-category="PFAS_FOREVER_CHEMICAL">PFAS FOREVER CHEMICALS</button>
+          <button class="filter-chip" data-category="CMR_1A_1B">CMR 1A/1B</button>
+          <button class="filter-chip" data-category="ENDOCRINE_DISRUPTOR">ENDOCRINE DISRUPTORS</button>
+          <button class="filter-chip" data-category="HEAVY_METAL">HEAVY METALS</button>
+          <button class="filter-chip" data-category="VOC">SOLVENTS &amp; VOCs</button>
+          <button class="filter-chip" data-category="PBT_vPvB">PBT / vPvB</button>
+          <button class="filter-chip" data-category="ECOTOXIC_AQUATIC">ECOTOXIC AQUATIC</button>
+        </div>
+      </section>
+
+      <!-- Master Substance Cards Grid -->
+      <section class="substance-grid" id="substance-grid">
+        <!-- Dynamically populated -->
+      </section>
+
+      <!-- Infinite Scroll Sentinel & Load More Footer -->
+      <div id="grid-pagination-footer" class="grid-pagination-footer">
+        <div id="grid-pagination-status" class="grid-pagination-status">
+          SHOWING <span id="count-loaded" style="color: var(--tron-cyan); font-weight: 700;">--</span> OF <span id="count-total" style="color: #fff; font-weight: 700;">--</span> SUBSTANCES
+        </div>
+        <button id="btn-load-more" class="tron-btn tron-btn-primary" style="padding: 10px 28px; font-size: 12px; letter-spacing: 1px;">
+          <span>⚡</span> LOAD NEXT BATCH (+60 SUBSTANCES)
+        </button>
+        <div id="grid-scroll-sentinel" style="height: 20px; width: 100%;"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         VIEW 2: DPP PRODUCTS FLEET & PASSPORT EXPLORER
+         ========================================================================= -->
+    <div id="view-products" style="display: none;">
+      <section class="product-fleet-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2 style="font-size: 18px; color: var(--tron-cyan); font-family: var(--font-mono); letter-spacing: 1px;">
+              DIGITAL PRODUCT PASSPORTS (DPP) // CHEMICAL HEALTH REGISTRY
+            </h2>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+              Explore registered circular products, their constituent Substances of Concern, and ESPR compliance verdicts.
+            </div>
+          </div>
+          <button class="tron-btn tron-btn-primary" id="btn-quick-new-product">
+            <span>⚡</span> + MAP SOCs TO NEW PRODUCT
+          </button>
+        </div>
+
+        <table class="data-table" id="products-table">
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>DPP Product URI / GTIN</th>
+              <th>Declared SoCs</th>
+              <th>ESPR Compliance Verdict</th>
+              <th>Passport Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- =========================================================================
+         VIEW 3: DEVELOPER HUB & MODEL CONTEXT PROTOCOL (MCP)
+         ========================================================================= -->
+    <div id="view-developer" style="display: none;">
+      <section class="developer-hub-container">
+        
+        <!-- Dev Hub Hero -->
+        <div class="dev-hero">
+          <div class="dev-hero-badge">
+            <span class="pulse-indicator"></span>
+            <span>OPEN AGENT PROTOCOLS // REST API &amp; MCP JSON-RPC 2.0</span>
+          </div>
+          <h2 class="dev-hero-title">Developer &amp; AI Agent Integration Hub</h2>
+          <p class="dev-hero-desc">
+            Directly connect AI agents (Claude, Gemini, Antigravity, Cursor, ChatGPT), enterprise ERPs, and Digital Product Passport (DPP) pipelines to 2,747 agency-verified Substances of Concern (0 synthetic rows). Query regulated chemicals, check real-time BOM compliance, and retrieve canonical CIRPASS-2 JSON-LD fragments with zero authentication barriers.
+          </p>
+        </div>
+
+        <!-- Quick Spec Stats Cards -->
+        <div class="dev-stats-grid">
+          <div class="dev-stat-card">
+            <div class="dev-stat-label">REST API BASE URL</div>
+            <div class="dev-stat-val font-mono">http://localhost:8080/api</div>
+            <div class="dev-stat-hint">High-throughput JSON &amp; JSON-LD endpoints</div>
+          </div>
+          <div class="dev-stat-card">
+            <div class="dev-stat-label">NATIVE MCP ENDPOINT</div>
+            <div class="dev-stat-val font-mono">/api/mcp</div>
+            <div class="dev-stat-hint">JSON-RPC 2.0 with 11 agent tools</div>
+          </div>
+          <div class="dev-stat-card">
+            <div class="dev-stat-label">ONTOLOGY &amp; VOCABULARY</div>
+            <div class="dev-stat-val font-mono">CIRPASS-2 / ESPR</div>
+            <div class="dev-stat-hint">W3C RDF / OWL semantic definitions</div>
+          </div>
+          <div class="dev-stat-card">
+            <div class="dev-stat-label">AUTHENTICATION</div>
+            <div class="dev-stat-val" style="color: var(--tron-green);">PUBLIC OPEN ACCESS</div>
+            <div class="dev-stat-hint">Zero API keys required for read/audit</div>
+          </div>
+        </div>
+
+        <!-- Developer Sub-Navigation Bar -->
+        <div class="dev-subnav">
+          <a href="#dev-section-mcp" class="dev-subnav-link active">🔌 MODEL CONTEXT PROTOCOL (MCP)</a>
+          <a href="#dev-section-api" class="dev-subnav-link">🌐 REST API DIRECTORY (16 ENDPOINTS)</a>
+          <a href="#dev-section-console" class="dev-subnav-link">🧪 INTERACTIVE LIVE API CONSOLE</a>
+          <a href="#dev-section-faq" class="dev-subnav-link">❓ REGULATORY FAQ &amp; DPP Q&amp;A</a>
+        </div>
+
+        <!-- SECTION 1: MODEL CONTEXT PROTOCOL (MCP) -->
+        <div class="dev-section" id="dev-section-mcp">
+          <div class="dev-section-header">
+            <span class="dev-section-num">01</span>
+            <div>
+              <h3 class="dev-section-title">Model Context Protocol (MCP) Integration</h3>
+              <p class="dev-section-subtitle">Plug the SoC database directly into Claude Desktop, Antigravity IDE, Cursor, and autonomous agent frameworks via standard MCP JSON-RPC 2.0.</p>
+            </div>
+          </div>
+
+          <!-- Configuration Code Box -->
+          <div class="dev-card">
+            <div class="dev-card-header">
+              <span class="dev-card-title">🤖 AI Agent Configuration (<code class="font-mono">mcpServers</code>)</span>
+              <button class="tron-btn copy-btn" onclick="copySnippet('mcp-config-snippet', this)">COPY CONFIG</button>
+            </div>
+            <div class="dev-card-body">
+              <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">
+                Add this block to your <code>claude_desktop_config.json</code> or Antigravity/Cursor MCP configuration file:
+              </p>
+              <pre class="code-block" id="mcp-config-snippet"><code>{
+  "mcpServers": {
+    "whattio-soc-database": {
+      "url": "http://localhost:8080/api/mcp",
+      "tools": [
+        "soc_search",
+        "soc_get_substance",
+        "soc_check_compliance",
+        "soc_enrich_substance",
+        "soc_get_substitution",
+        "soc_query_ecotoxicity",
+        "soc_get_cirpass_dpp",
+        "soc_shield_risk_profile",
+        "soc_builder_associate_product",
+        "soc_get_products_by_substance",
+        "soc_get_product_dpp_passport",
+        "soc_export_dpp_payload"
+      ]
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- MCP Tools Inventory Grid -->
+          <h4 style="font-family: var(--font-mono); font-size: 13px; color: var(--tron-cyan); margin: 24px 0 12px; letter-spacing: 1px;">
+            NATIVE MCP AGENT TOOLS (12 TOOLS AVAILABLE)
+          </h4>
+          <div class="mcp-tools-grid">
+            
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_search</span>
+                <span class="mcp-tool-badge">SEARCH</span>
+              </div>
+              <p class="mcp-tool-desc">Full-text and multi-regional risk search across 2,747 official substances of concern with regional lens and severity filters.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">query: string (required)</span>
+                <span class="param-tag">category: string</span>
+                <span class="param-tag">lens: standard|development|export|all</span>
+                <span class="param-tag">severity: 0|1|2</span>
+                <span class="param-tag">limit: number</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_shield_risk_profile</span>
+                <span class="mcp-tool-badge" style="border-color: var(--tron-amber); color: var(--tron-amber);">SOC-SHIELD</span>
+              </div>
+              <p class="mcp-tool-desc">Multi-regional chemical risk profile evaluating EU Compliance Gate (REACH/RoHS), SE Horizon Watch (KemI PRIO), and US Market Readiness (Prop 65/TSCA) with Severity 0-2 ranking.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">identifier: string (CAS, EC, or ID)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_get_substance</span>
+                <span class="mcp-tool-badge">DOSSIER</span>
+              </div>
+              <p class="mcp-tool-desc">Retrieve complete chemical dossier including GHS hazard statements, toxicology (HSDB), ecotoxicology (EPA), and CIRPASS-2 DPP passport fragment.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">identifier: string (CAS, EC, or ID)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_check_compliance</span>
+                <span class="mcp-tool-badge">AUDIT</span>
+              </div>
+              <p class="mcp-tool-desc">Automated Bill of Materials (BOM) compliance audit checking a list of CAS numbers against REACH SVHC Candidate List, RoHS, and Swedish PRIO.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">substances: array&lt;string&gt; (required)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_enrich_substance</span>
+                <span class="mcp-tool-badge">ENRICH</span>
+              </div>
+              <p class="mcp-tool-desc">Autonomous multi-database enrichment querying NIH PubChem and EPA CompTox for missing physical properties, SMILES, and 2D chemical structure vectors.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">identifier: string (required)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_get_substitution</span>
+                <span class="mcp-tool-badge">SUBSTITUTION</span>
+              </div>
+              <p class="mcp-tool-desc">Query Swedish Chemicals Agency (KemI) PRIO prioritisation guide for hazard substitution flags and safer alternative recommendations.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">identifier: string (required)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_query_ecotoxicity</span>
+                <span class="mcp-tool-badge">ECOTOX</span>
+              </div>
+              <p class="mcp-tool-desc">Retrieve environmental toxicology benchmarks, aquatic acute/chronic endpoints (LC50, EC50), and Predicted No-Effect Concentrations (PNEC).</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">identifier: string (required)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_get_cirpass_dpp</span>
+                <span class="mcp-tool-badge">CIRPASS-2</span>
+              </div>
+              <p class="mcp-tool-desc">Extract official CIRPASS-2 and ESPR compliant JSON-LD substance passport fragment for direct injection into a digital product passport.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">identifier: string (required)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_builder_associate_product</span>
+                <span class="mcp-tool-badge">BUILDER</span>
+              </div>
+              <p class="mcp-tool-desc">Associate a declared substance of concern with a registered DPP product, specifying location, concentration (%), and safe dismantling instructions.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">cas_number: string</span>
+                <span class="param-tag">product_uri: string</span>
+                <span class="param-tag">concentration_percent: number</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_get_products_by_substance</span>
+                <span class="mcp-tool-badge">REVERSE LOOKUP</span>
+              </div>
+              <p class="mcp-tool-desc">Reverse supply chain traceability: find all products, batches, and passports containing a specific substance of concern.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">identifier: string (required)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_get_product_dpp_passport</span>
+                <span class="mcp-tool-badge">DPP PASSPORT</span>
+              </div>
+              <p class="mcp-tool-desc">Generate complete ESPR Digital Product Passport showing overall product compliance verdict, bill of substances, and recycling impact.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">product_id: string (required)</span>
+              </div>
+            </div>
+
+            <div class="mcp-tool-card">
+              <div class="mcp-tool-header">
+                <span class="mcp-tool-name">soc_export_dpp_payload</span>
+                <span class="mcp-tool-badge">EXPORT</span>
+              </div>
+              <p class="mcp-tool-desc">Export verified CIRPASS-2 / ESPR JSON-LD payload ready for anchoring to Polygon blockchain or decentralized data registries.</p>
+              <div class="mcp-tool-params">
+                <span class="param-tag">product_id: string (required)</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sample MCP HTTP Curl -->
+          <div class="dev-card" style="margin-top: 16px;">
+            <div class="dev-card-header">
+              <span class="dev-card-title">💻 Example MCP JSON-RPC 2.0 HTTP Invocation (<code class="font-mono">POST /api/mcp</code>)</span>
+              <button class="tron-btn copy-btn" onclick="copySnippet('mcp-curl-snippet', this)">COPY CURL</button>
+            </div>
+            <div class="dev-card-body">
+              <pre class="code-block" id="mcp-curl-snippet"><code>curl -X POST http://localhost:8080/api/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "soc_check_compliance",
+      "arguments": {
+        "substances": ["71-43-2", "1478-61-1", "7439-92-1"]
+      }
+    },
+    "id": 1
+  }'</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: REST API DIRECTORY -->
+        <div class="dev-section" id="dev-section-api">
+          <div class="dev-section-header">
+            <span class="dev-section-num">02</span>
+            <div>
+              <h3 class="dev-section-title">REST API Endpoints Directory (16 Endpoints)</h3>
+              <p class="dev-section-subtitle">Comprehensive RESTful API delivering instant chemical dossiers, compliance auditing, specimen synthesis, multi-regional risk assessment, and bulk dataset export.</p>
+            </div>
+          </div>
+
+          <div class="api-endpoints-list">
+
+            <!-- Category: Substance Intelligence -->
+            <div class="api-category-title">⚛️ SUBSTANCE INTELLIGENCE &amp; SEARCH</div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/substances</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/substances?lens=export&amp;limit=5')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Search, filter, and paginate through all 2,747 official substances of concern. Supports full-text queries, regulatory list filtering, regional lens filters, severity rankings, and offset pagination.</p>
+              <div class="api-params-table-wrap">
+                <table class="api-params-table">
+                  <tr><th>Query Param</th><th>Type</th><th>Description</th></tr>
+                  <tr><td><code>q</code></td><td>string</td><td>Free-text search (name, CAS, EC, formula, or SMILES)</td></tr>
+                  <tr><td><code>lens</code></td><td>string</td><td>Regional regulatory lens: <code>standard</code> (EU Red list / Sev 2), <code>development</code> (EU + SE KemI PRIO / Sev 1+2), <code>export</code> (EU + SE + USA Prop 65), <code>all</code></td></tr>
+                  <tr><td><code>severity</code></td><td>number</td><td>Filter by exact severity: <code>2</code> (Legal Risk), <code>1</code> (Strategic/Regional Risk), <code>0</code> (Safe/Nominal)</td></tr>
+                  <tr><td><code>alert_level</code></td><td>string</td><td>Filter by alert tier: <code>CRITICAL</code>, <code>STRATEGIC</code>, <code>REGIONAL</code>, <code>NOMINAL</code></td></tr>
+                  <tr><td><code>category</code></td><td>string</td><td>Filter by concern category: <code>SVHC</code>, <code>PFAS_FOREVER_CHEMICAL</code>, <code>CMR_1A_1B</code>, <code>HEAVY_METAL</code>, <code>VOC</code>, <code>ROHS</code></td></tr>
+                  <tr><td><code>limit</code></td><td>number</td><td>Maximum items per page (default: 50, max: 200)</td></tr>
+                  <tr><td><code>offset</code></td><td>number</td><td>Starting offset for continuous pagination</td></tr>
+                </table>
+              </div>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/substances/:identifier</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/substances/1478-61-1')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Fetch the complete dossier for a single substance by CAS registry number (e.g. <code>1478-61-1</code>), EC number, or database ID, including multi-regional SOC-Shield risk profile.</p>
+            </div>
+
+
+            <!-- Category: Compliance & Enrichment -->
+            <div class="api-category-title" style="margin-top: 24px;">🛡️ SOC-SHIELD, COMPLIANCE &amp; ENRICHMENT</div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/shield/stats</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/shield/stats')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Live SOC-Shield risk mapping statistics: returns count breakdowns for EU Compliance Gate (Severity 2), SE Horizon Watch (Severity 1), US Market Readiness (Severity 1), and Nominal Safe (Severity 0).</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge post">POST</span>
+                  <span class="route-path">/api/audit/bom</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('POST', '/api/audit/bom', '{\n  &quot;substances&quot;: [&quot;80-05-7&quot;, &quot;50-00-0&quot;, &quot;7439-92-1&quot;]\n}')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Multi-regional Bill of Materials (BOM) risk assessment: evaluates an array of CAS or EC identifiers against EU Legal Compliance Gate, Swedish KemI Horizon Watch, and US California Prop 65 with overall BOM severity score and action plan.</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge post">POST</span>
+                  <span class="route-path">/api/substances/check-compliance</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('POST', '/api/substances/check-compliance', '{\n  &quot;substances&quot;: [&quot;71-43-2&quot;, &quot;1478-61-1&quot;, &quot;7439-92-1&quot;]\n}')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Automated supply-chain audit: evaluates a list of CAS numbers against REACH SVHC Article 57 Candidate List, RoHS restriction thresholds, and Swedish PRIO phase-out criteria.</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge post">POST</span>
+                  <span class="route-path">/api/substances/enrich</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('POST', '/api/substances/enrich', '{\n  &quot;identifier&quot;: &quot;110-54-3&quot;\n}')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Triggers live autonomous data ingestion from NIH PubChem, HSDB, and EPA CompTox for missing physical-chemical properties and structure diagrams.</p>
+            </div>
+
+            <!-- Category: DPP Products & Reverse Traceability -->
+            <div class="api-category-title" style="margin-top: 24px;">📦 CIRPASS-2 DPP PRODUCTS &amp; REVERSE TRACEABILITY</div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/products</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/products')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">List all registered digital product passports in the fleet with total declared SoCs and overall ESPR compliance verdicts.</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/products/:productId</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/products/prod-hvac-controller')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Retrieve complete Product DPP passport with declared substance breakdown, component locations, concentrations, and circular economy disassembly instructions.</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/substances/:identifier/products</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/substances/7439-92-1/products')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Reverse lookup: find every product in the fleet that incorporates a specified substance of concern (e.g. all products with Lead CAS 7439-92-1).</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge post">POST</span>
+                  <span class="route-path">/api/builder/associate</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('POST', '/api/builder/associate', '{\n  &quot;cas_number&quot;: &quot;71-43-2&quot;,\n  &quot;product_uri&quot;: &quot;urn:epc:id:sgtin:0840123.01001.001&quot;,\n  &quot;location&quot;: &quot;Solvent carrier in adhesive layer&quot;,\n  &quot;concentration_percent&quot;: 0.15\n}')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Inject a declared substance into a product digital passport with exact component placement, concentration percentage, and recycling guidance.</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge delete">DELETE</span>
+                  <span class="route-path">/api/builder/associations/:id</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('DELETE', '/api/builder/associations/1')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Remove a substance association from a registered product digital passport.</p>
+            </div>
+
+            <!-- Category: Semantic Web, Export & Protocol -->
+            <div class="api-category-title" style="margin-top: 24px;">🌐 SEMANTIC WEB, DATASETS &amp; PROTOCOL</div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/ontology</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/ontology')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Canonical W3C RDF / OWL JSON-LD ontology harmonizing CIRPASS-2, ESPR Regulation 2024/1781, and whatt.io DPP specifications.</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/export?format=json|csv</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/export?format=json')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Bulk data export: stream all 2,747 official substances with complete identifiers, regulatory classifications, and toxicology metrics in JSON or CSV format.</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge post">POST</span>
+                  <span class="route-path">/api/mcp</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('POST', '/api/mcp', '{\n  &quot;jsonrpc&quot;: &quot;2.0&quot;,\n  &quot;method&quot;: &quot;tools/list&quot;,\n  &quot;params&quot;: {},\n  &quot;id&quot;: 1\n}')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">JSON-RPC 2.0 Model Context Protocol endpoint executing agent tool calls (<code>tools/list</code> and <code>tools/call</code>).</p>
+            </div>
+
+            <div class="api-endpoint-card">
+              <div class="api-endpoint-header">
+                <div class="api-method-route">
+                  <span class="method-badge get">GET</span>
+                  <span class="route-path">/api/legal</span>
+                </div>
+                <button class="tron-btn try-btn" onclick="populateConsole('GET', '/api/legal')">TEST IN CONSOLE</button>
+              </div>
+              <p class="api-endpoint-desc">Programmatic Legal Terms &amp; Disclaimer: complete § 1 through § 6 legal framework, data provenance disclosures, warranty disclaimers, and limitation of liability in structured JSON format.</p>
+            </div>
+
+          </div>
+
+          <!-- Legal Governance & Programmatic Disclaimer Banner -->
+          <div class="dev-card" style="margin-top: 24px; border-left: 4px solid var(--tron-amber); background: rgba(245, 158, 11, 0.04);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+              <h4 style="font-family: var(--font-mono); font-size: 14px; color: var(--tron-amber); letter-spacing: 1px; display: flex; align-items: center; gap: 8px; margin: 0;">
+                <span>⚖️</span> LEGAL GOVERNANCE &amp; PROGRAMMATIC "AS-IS" DISCLAIMER
+              </h4>
+              <div style="display: flex; gap: 8px;">
+                <button class="tron-btn" onclick="openLegalModal()" style="font-size: 11px; padding: 4px 10px; border-color: var(--tron-amber); color: var(--tron-amber);">
+                  MODAL VIEW
+                </button>
+                <a href="/legal" target="_blank" class="tron-btn" style="font-size: 11px; padding: 4px 10px;">
+                  FULL TERMS (§ 1–§ 6)
+                </a>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">
+              To protect whatt.io and API consumers, all responses from the REST API and Model Context Protocol (MCP) programmatically inject legal disclaimers. Third-party software, integrations, and AI agents consuming this data operate under the following terms:
+            </p>
+            <div class="code-block" style="font-size: 11px; line-height: 1.5; margin-bottom: 10px;">
+              <span style="color: var(--text-muted);">&quot;legal_notice&quot;:</span> <span style="color: var(--tron-cyan);">&quot;Served 'as-is' as an open technical conduit for DPP compliance without warranty of any kind. Regulatory audits or filings require independent verification against primary official source documents.&quot;</span>,<br>
+              <span style="color: var(--text-muted);">&quot;disclaimer_url&quot;:</span> <span style="color: var(--tron-green);">&quot;http://localhost:8080/legal&quot;</span>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">
+              HTTP Response Headers: <code style="color: var(--tron-cyan);">X-Legal-Notice</code> &amp; <code style="color: var(--tron-cyan);">X-Disclaimer-Url</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: INTERACTIVE LIVE API CONSOLE -->
+        <div class="dev-section" id="dev-section-console">
+          <div class="dev-section-header">
+            <span class="dev-section-num">03</span>
+            <div>
+              <h3 class="dev-section-title">Interactive Live API Console</h3>
+              <p class="dev-section-subtitle">Execute real requests against the live API directly from your browser with instant formatted JSON response inspection.</p>
+            </div>
+          </div>
+
+          <div class="dev-console-box">
+            <div class="console-presets-row">
+              <label for="console-presets" class="console-label">PRESET TEMPLATES:</label>
+              <select id="console-presets" class="console-select" onchange="loadConsolePreset(this.value)">
+                <option value="">-- Choose an API query template --</option>
+                <option value="pfas_search">GET /api/substances?category=PFAS_FOREVER_CHEMICAL&amp;limit=5</option>
+                <option value="benzene_lookup">GET /api/substances/71-43-2 (Benzene Dossier)</option>
+                <option value="bom_audit">POST /api/substances/check-compliance (BOM Audit)</option>
+                <option value="products_fleet">GET /api/products (Registered DPP Fleet)</option>
+                <option value="ontology">GET /api/ontology (CIRPASS-2 JSON-LD Ontology)</option>
+                <option value="mcp_tools">POST /api/mcp (Tools List JSON-RPC)</option>
+                <option value="legal_notice">GET /api/legal (Legal Terms &amp; Disclaimer JSON)</option>
+              </select>
+            </div>
+
+            <div class="console-input-row">
+              <select id="console-method" class="console-select-method">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <input type="text" id="console-endpoint" class="console-input-url" value="/api/substances?q=pfas&amp;limit=3" placeholder="/api/...">
+              <button id="btn-console-send" class="tron-btn tron-btn-primary" onclick="executeConsoleRequest()">
+                <span>⚡</span> EXECUTE
+              </button>
+            </div>
+
+            <div class="console-body-row" id="console-body-container" style="display: none;">
+              <label class="console-label">REQUEST BODY (JSON):</label>
+              <textarea id="console-body" class="console-textarea" placeholder="{ &quot;key&quot;: &quot;value&quot; }"></textarea>
+            </div>
+
+            <div class="console-response-header">
+              <span class="console-label">LIVE SERVER RESPONSE:</span>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <span id="console-status-badge" class="badge-status">READY</span>
+                <span id="console-timing-badge" class="badge-timing">-- ms</span>
+                <button class="tron-btn copy-btn" onclick="copySnippet('console-output', this)">COPY JSON</button>
+              </div>
+            </div>
+
+            <pre class="console-output-pre"><code id="console-output">// Click 'EXECUTE' or choose a preset template above to test the live API...</code></pre>
+          </div>
+        </div>
+
+        <!-- SECTION 4: REGULATORY FAQ & DPP INTEGRATOR Q&A -->
+        <div class="dev-section" id="dev-section-faq">
+          <div class="dev-section-header">
+            <span class="dev-section-num">04</span>
+            <div>
+              <h3 class="dev-section-title">Regulatory FAQ &amp; DPP Integrator Q&amp;A</h3>
+              <p class="dev-section-subtitle">Answers to essential compliance questions for chemical auditors, supply chain engineers, and Digital Product Passport (DPP) platform builders.</p>
+            </div>
+          </div>
+
+          <div class="faq-grid">
+
+            <div class="faq-item active">
+              <div class="faq-header" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                  <span>⚛</span> Are all chemical substances in the EU CLP Regulation included in this database?
+                </div>
+                <span class="faq-toggle">▼</span>
+              </div>
+              <div class="faq-content">
+                <p><strong>Short Answer: No — and intentionally so.</strong></p>
+                <p>The EU CLP Regulation (EC) No 1272/2008 contains an overarching Classification &amp; Labelling (C&amp;L) Inventory of <strong>over 200,000 substances</strong>. The vast majority of these carry mild or generic hazard classifications (such as flammability, mild eye irritation H319, or acute toxicity category 4) that are not classified as high-risk environmental or toxicological hazards.</p>
+                <p>This database is specifically architected for <strong>Substances of Concern (SoC)</strong> as legally defined under <strong>EU ESPR Article 2(28)</strong>. Our official 2,747-substance catalog (0 synthetic rows) isolates the sharp regulatory risk-core across ECHA REACH SVHC, EU POPs, REACH Annex XVII restrictions, EU RoHS Annex II, and California OEHHA Proposition 65, enriched with NIH PubChem molecular identifiers and Swedish KemI PRIO criteria screening.</p>
+                <p><em>Need a chemical not in the 2,747 catalog?</em> Use our on-demand live ingestion engine (<code>+ INGEST CHEMICAL</code> or <code>soc_enrich_substance</code>). It queries NIH PubChem and ECHA in real-time, extracts GHS/CLP classifications, and ingests the record in under 2 seconds.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                  <span>🌿</span> What legally qualifies a chemical as a "Substance of Concern" (SoC) under ESPR?
+                </div>
+                <span class="faq-toggle">▼</span>
+              </div>
+              <div class="faq-content">
+                <p>Under <strong>EU ESPR Article 2(28)</strong>, an SoC is legally defined as any substance that:</p>
+                <ul>
+                  <li>Meets the criteria for identification as an SVHC under <strong>REACH Article 57</strong>.</li>
+                  <li>Has a harmonised classification under CLP in priority classes: CMR 1A/1B, Endocrine Disruption (ED HH / ED ENV), PBT, vPvB, PMT, vPvM, or Respiratory Sensitization.</li>
+                  <li>Is restricted or subject to authorization under REACH Annex XIV or Annex XVII.</li>
+                  <li>Is regulated under the Stockholm POPs Regulation or EU RoHS Directive.</li>
+                  <li>Negatively impairs the reuse, remanufacture, or circular recycling of product materials.</li>
+                </ul>
+                <p>Every chemical in our database is tagged with its formal CIRPASS-2 legal basis for immediate DPP auditability.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                  <span>⚖️</span> What concentration thresholds trigger disclosure in Digital Product Passports?
+                </div>
+                <span class="faq-toggle">▼</span>
+              </div>
+              <div class="faq-content">
+                <p><strong>General Rule (REACH Article 33 &amp; ESPR Article 7):</strong> Any substance present at a concentration exceeding <strong>0.1% weight-by-weight (w/w)</strong> in any component article must be declared in the Digital Product Passport and notified in the ECHA SCIP database.</p>
+                <p><strong>Homogeneous Component Rule:</strong> Under the European Court of Justice ruling (Case C-106/14, <em>"Once an Article, Always an Article"</em>), the 0.1% threshold applies to <em>each individual part or component</em>, not the average weight of the assembled product.</p>
+                <p><strong>Stricter Limits:</strong> RoHS restricted substances have limits of 1000 ppm (0.1%) or 100 ppm (0.01% for Cadmium), while Stockholm POPs have near-zero / trace limits (e.g. 0.025 mg/kg for PFOA).</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                  <span>🛡️</span> What happens when official databases add new SoCs? How is our audit secured?
+                </div>
+                <span class="faq-toggle">▼</span>
+              </div>
+              <div class="faq-content">
+                <p>ECHA updates the SVHC Candidate List twice a year (January and June), and California Prop 65 updates continuously. Without tracking, manufacturers risk <em>"silent compliance drift"</em> where older products become non-compliant without warning.</p>
+                <p><strong>Our Safeguards:</strong></p>
+                <ul>
+                  <li><strong>Immutable Snapshot Versioning:</strong> Every BOM audit is stamped with the active snapshot version (e.g. <code>v2026.12-official</code>) proving the exact regulatory state at the time of manufacture.</li>
+                  <li><strong>Reverse DPP Horizon Alerts:</strong> When a substance is reclassified or added, our database queries the <code>product_soc_associations</code> table to flag registered DPPs whose Bill of Materials contains that chemical.</li>
+                  <li><strong>Automated Upstream Sync:</strong> Ingestion workers periodically poll official machine-readable gazettes through a staging validation gate.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-header" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                  <span>🌐</span> Why does a chemical pass EU REACH SVHC but trigger a Swedish KemI PRIO or Prop 65 warning?
+                </div>
+                <span class="faq-toggle">▼</span>
+              </div>
+              <div class="faq-content">
+                <p>This multi-regional divergence is the foundational reason for <strong>Project: SOC-Shield</strong>:</p>
+                <ul>
+                  <li><strong>Tier 1 — EU Legal Necessity:</strong> Reflects current hard European law (REACH SVHC, RoHS, POPs). Selling above threshold without authorization is illegal.</li>
+                  <li><strong>Tier 2 — Sweden KemI PRIO Horizon Watch:</strong> KemI identifies <em>emerging hazardous chemicals</em> earmarked for phase-out years before the EU completes the bureaucratic process of adding them to REACH. This acts as an 18–24 month R&amp;D early warning.</li>
+                  <li><strong>Tier 3 — California Prop 65:</strong> A chemical may be 100% legal in Europe with no labels required, but if exported to the US, trace amounts of carcinogens or reproductive toxicants trigger mandatory consumer warning labels.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="margin-top: 20px; text-align: right;">
+            <a href="https://github.com/whattio/soc-shield/blob/main/docs/REGULATORY_FAQ_AND_INTEGRATOR_GUIDE.md" target="_blank" class="tron-btn" style="font-size: 11px; padding: 7px 14px;">
+              <span>📄</span> READ FULL REGULATORY INTEGRATOR GUIDE (MARKDOWN) &rarr;
+            </a>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- Application Footer (Legal Disclaimer & Open Data Governance) -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <img src="assets/whattio_logo.svg" alt="whatt.io" class="footer-logo">
+            <span>SOC INTELLIGENCE DATABASE</span>
+          </div>
+          <p class="footer-desc">
+            Open chemical regulatory, toxicology &amp; substitution aggregation engine for European Digital Product Passports (DPP) and ESPR compliance.
+          </p>
+          <div class="footer-legal-badge">
+            <span style="font-size: 14px;">⚖️</span>
+            <div>
+              <strong>Legal Notice:</strong> Served "AS IS" and "AS AVAILABLE" as an open technical conduit. Data retrieved from official channels without warranty. Users must independently verify critical data.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>LEGAL &amp; COMPLIANCE</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="openLegalModal()">⚖️ Legal Disclaimer &amp; Terms</a></li>
+            <li><a href="/legal" target="_blank">📄 Standalone Terms (§ 1–§ 6)</a></li>
+            <li><a href="/api/legal" target="_blank">🔌 API Legal Notice (JSON)</a></li>
+            <li><a href="https://environment.ec.europa.eu/topics/circular-economy/ecodesign-sustainable-products-regulation_en" target="_blank" rel="noopener">🌿 EU ESPR Article 7 &amp; CIRPASS-2</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>OFFICIAL DATA SOURCES</h4>
+          <ul>
+            <li><a href="https://echa.europa.eu/candidate-list-table" target="_blank" rel="noopener">🇪🇺 ECHA CHEM (REACH SVHC)</a></li>
+            <li><a href="https://www.kemi.se/prio-start" target="_blank" rel="noopener">🇸🇪 KemI PRIO (Substitution)</a></li>
+            <li><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">🇺🇸 NIH PubChem / HSDB</a></li>
+            <li><a href="https://comptox.epa.gov/dashboard/" target="_blank" rel="noopener">🇺🇸 US EPA CompTox &amp; ECOTOX</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>DEVELOPER &amp; MCP</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="switchView('developer')">⚡ MCP JSON-RPC Gateway</a></li>
+            <li><a href="/api/stats" target="_blank">📊 Database Telemetry API</a></li>
+            <li><a href="/api/ontology" target="_blank">🕸 Formal JSON-LD Ontology</a></li>
+            <li><a href="https://github.com/whattio/soc-shield" target="_blank" rel="noopener">🐙 GitHub Repository</a></li>
+            <li><a href="https://research.whattio.me/papers/soc-shield-multi-regional-chemical-intelligence-dpp" target="_blank" rel="noopener">📄 Scientific Whitepaper (WIO-WP-2026-004)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; 2026 whatt.io. Open-source contribution to circular economy and DPP transparency. Data served "As-Is" under open technical conduit protocols.
+        </div>
+        <div class="footer-bottom-links">
+          <button class="footer-terms-btn" onclick="openLegalModal()">LEGAL DISCLAIMER &amp; TERMS OF USE</button>
+          <span style="color: var(--text-muted);">//</span>
+          <span style="font-family: var(--font-mono); color: var(--tron-cyan);">API v2.7 // ALL PROTOCOLS ACTIVE</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================================
+       MODAL 1: SUBSTANCE DOSSIER
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-dossier">
+    <div class="modal-dialog dossier-modal-dialog">
+      <div class="modal-header dossier-modal-header">
+        <div class="dossier-header-left">
+          <span class="dossier-header-prefix">DOSSIER //</span> 
+          <span id="dossier-title-name" class="dossier-title-text">Chemical Name</span>
+          <span id="dossier-title-cas" class="cas-badge">CAS --</span>
+          <button class="btn-add-builder" id="btn-dossier-add-builder">+ ADD TO DPP BUILDER</button>
+        </div>
+        <div class="dossier-header-right">
+          <div class="dossier-flip-nav">
+            <button class="btn-flip" id="btn-dossier-prev" title="Previous Substance (Arrow Left)" onclick="flipDossier(-1)">
+              &larr; PREV
+            </button>
+            <div class="dossier-index-badge" id="dossier-card-index">CARD 1 / --</div>
+            <button class="btn-flip" id="btn-dossier-next" title="Next Substance (Arrow Right)" onclick="flipDossier(1)">
+              NEXT &rarr;
+            </button>
+          </div>
+          <button class="modal-close" id="btn-close-dossier" title="Close Dossier (Esc)">&times;</button>
+        </div>
+      </div>
+
+      <div class="dossier-layout">
+        <!-- Fixed Left Navigation Menu -->
+        <aside class="dossier-nav-sidebar">
+          <div class="dossier-nav-header">DOSSIER SECTIONS</div>
+          <nav class="dossier-nav-menu">
+            <button class="modal-tab-btn active" data-tab="tab-identity">
+              <span class="tab-icon">⚛️</span>
+              <span class="tab-label">Identity &amp; Structure</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="tab-regulatory">
+              <span class="tab-icon">📜</span>
+              <span class="tab-label">Regulatory Status</span>
+            </button>
+            <button class="modal-tab-btn tab-highlight-shield" data-tab="tab-shield">
+              <span class="tab-icon">🛡️</span>
+              <span class="tab-label">SOC-Shield Risk</span>
+              <span class="dossier-count-badge" id="dossier-shield-badge">SEV 0</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="tab-ghs">
+              <span class="tab-icon">⚠️</span>
+              <span class="tab-label">GHS &amp; Hazards</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="tab-toxicology">
+              <span class="tab-icon">🔬</span>
+              <span class="tab-label">Toxicology (HSDB)</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="tab-ecotox">
+              <span class="tab-icon">🐟</span>
+              <span class="tab-label">Ecotoxicology (EPA)</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="tab-safety">
+              <span class="tab-icon">🦺</span>
+              <span class="tab-label">Safety &amp; Handling</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="tab-substitution">
+              <span class="tab-icon">🔄</span>
+              <span class="tab-label">Substitution (PRIO)</span>
+            </button>
+            <button class="modal-tab-btn tab-highlight-green" data-tab="tab-cirpass">
+              <span class="tab-icon">🌿</span>
+              <span class="tab-label">CIRPASS-2 DPP</span>
+            </button>
+            <button class="modal-tab-btn tab-highlight-amber" data-tab="tab-products">
+              <span class="tab-icon">📦</span>
+              <span class="tab-label">DPP Products</span>
+              <span class="dossier-count-badge" id="dossier-prod-count">0</span>
+            </button>
+            <button class="modal-tab-btn" data-tab="tab-provenance">
+              <span class="tab-icon">🌐</span>
+              <span class="tab-label">Sources Provenance</span>
+            </button>
+          </nav>
+
+          <div class="dossier-sidebar-footer">
+            <div class="dossier-sidebar-specs">
+              <div class="sidebar-spec-row">
+                <span class="spec-lbl">FORMULA</span>
+                <span id="dossier-side-formula" class="spec-val">--</span>
+              </div>
+              <div class="sidebar-spec-row">
+                <span class="spec-lbl">MOL WEIGHT</span>
+                <span id="dossier-side-mw" class="spec-val">--</span>
+              </div>
+            </div>
+            <div class="dossier-nav-hint">
+              <span style="color: var(--tron-cyan);">Tip:</span> Use &larr; &rarr; keys to flip cards
+            </div>
+          </div>
+        </aside>
+
+        <!-- Fixed Right Content Viewport -->
+        <main class="dossier-content-viewport" id="dossier-body">
+          
+          <!-- Tab 1: Identity & Structure -->
+          <div class="tab-pane active" id="tab-identity">
+          <div class="dossier-grid">
+            <div class="dossier-sidebar">
+              <div class="dossier-img-wrapper">
+                <img id="dossier-img" class="large-structure-img" src="" alt="Specimen & Structure">
+              </div>
+              <div id="dossier-visual-toggle" class="dossier-visual-toggle" style="display: none;">
+                <button type="button" id="btn-view-specimen" class="visual-toggle-btn active" onclick="setDossierVisualMode('specimen')">SPECIMEN</button>
+                <button type="button" id="btn-view-2d" class="visual-toggle-btn" onclick="setDossierVisualMode('2d')">2D STRUCTURE</button>
+              </div>
+              <div id="dossier-img-caption" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 4px;">SPECIMEN // DARK SLATE</div>
+              <div id="dossier-formula-badge" class="cas-badge">--</div>
+            </div>
+            <div class="dossier-main">
+              <table class="data-table">
+                <tr><th>Preferred Name</th><td id="dossier-pref-name">--</td></tr>
+                <tr><th>IUPAC Name</th><td id="dossier-iupac">--</td></tr>
+                <tr><th>CAS Registry Number</th><td id="dossier-cas" style="color: var(--tron-cyan); font-weight: 700;">--</td></tr>
+                <tr><th>EC / EINECS Number</th><td id="dossier-ec">--</td></tr>
+                <tr><th>Molecular Formula</th><td id="dossier-formula" style="font-family: var(--font-mono);">--</td></tr>
+                <tr><th>Molecular Weight</th><td id="dossier-mw">--</td></tr>
+                <tr><th>SMILES</th><td id="dossier-smiles" style="font-family: var(--font-mono); font-size: 11px; word-break: break-all;">--</td></tr>
+                <tr><th>InChIKey</th><td id="dossier-inchikey" style="font-family: var(--font-mono); font-size: 11px;">--</td></tr>
+                <tr><th>PubChem CID</th><td id="dossier-cid">--</td></tr>
+                <tr><th>EPA CompTox DTXSID</th><td id="dossier-dtxsid" style="color: var(--tron-amber);">--</td></tr>
+                <tr><th>Synonyms</th><td id="dossier-synonyms" style="font-size: 11px; color: var(--text-secondary);">--</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Regulatory Status -->
+        <div class="tab-pane" id="tab-regulatory">
+          <table class="data-table">
+            <thead>
+              <tr><th>Legislation / Regulatory Framework</th><th>Status</th><th>Details / Limits</th></tr>
+            </thead>
+            <tbody id="regulatory-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 2b: Project SOC-Shield Multi-Regional Risk Profile -->
+        <div class="tab-pane" id="tab-shield">
+          <div class="shield-dossier-hero">
+            <div class="shield-hero-left">
+              <div class="shield-hero-title">
+                <span>🛡️</span>
+                <span>PROJECT SOC-SHIELD // MULTI-REGIONAL RISK MAPPING</span>
+              </div>
+              <div class="shield-hero-desc" id="shield-dossier-headline">
+                Evaluating substance across EU Compliance Gate, Swedish KemI PRIO, and US Prop 65 / TSCA.
+              </div>
+            </div>
+            <div class="shield-hero-badges">
+              <span class="severity-pill-badge sev-2" id="shield-dossier-sev-badge">SEVERITY 2: LEGAL RISK</span>
+              <span class="tag-pill tag-svhc" id="shield-dossier-alert-badge">CRITICAL</span>
+            </div>
+          </div>
+
+          <div class="shield-tiers-grid">
+            <!-- Tier 1: EU Compliance Gate -->
+            <div class="shield-tier-card" id="card-tier-1">
+              <div class="shield-tier-head">
+                <div class="shield-tier-title-box">
+                  <span class="tier-flag">🇪🇺</span>
+                  <div>
+                    <div class="shield-tier-name">TIER 1: COMPLIANCE GATE</div>
+                    <div class="shield-tier-purpose">EU Market &bull; Legal Necessity</div>
+                  </div>
+                </div>
+                <span class="tag-pill" id="tier-1-status-pill">--</span>
+              </div>
+              <div class="shield-tier-body">
+                <div><strong>Regulatory Source:</strong> REACH SVHC, RoHS, Stockholm POPs, Annex XIV</div>
+                <div id="tier-1-details" style="font-size: 11.5px; line-height: 1.5;">--</div>
+                <div class="shield-tier-action-box" id="tier-1-action-box">
+                  <strong>Mandatory DPP Action:</strong> <span id="tier-1-action-text">--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tier 2: Sweden KemI PRIO Horizon Watch -->
+            <div class="shield-tier-card" id="card-tier-2">
+              <div class="shield-tier-head">
+                <div class="shield-tier-title-box">
+                  <span class="tier-flag">🇸🇪</span>
+                  <div>
+                    <div class="shield-tier-name">TIER 2: HORIZON WATCH</div>
+                    <div class="shield-tier-purpose">Sweden KemI PRIO &bull; Strategic R&amp;D</div>
+                  </div>
+                </div>
+                <span class="tag-pill" id="tier-2-status-pill">--</span>
+              </div>
+              <div class="shield-tier-body">
+                <div><strong>Regulatory Source:</strong> Swedish Chemicals Agency (KemI) PRIO Database</div>
+                <div id="tier-2-details" style="font-size: 11.5px; line-height: 1.5;">--</div>
+                <div class="shield-tier-action-box" id="tier-2-action-box">
+                  <strong>Future-Proofing Action:</strong> <span id="tier-2-action-text">--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tier 3: USA Market Readiness (Prop 65) -->
+            <div class="shield-tier-card" id="card-tier-3">
+              <div class="shield-tier-head">
+                <div class="shield-tier-title-box">
+                  <span class="tier-flag">🇺🇸</span>
+                  <div>
+                    <div class="shield-tier-name">TIER 3: EXPORT EXPANSION</div>
+                    <div class="shield-tier-purpose">USA TSCA &bull; California Proposition 65</div>
+                  </div>
+                </div>
+                <span class="tag-pill" id="tier-3-status-pill">--</span>
+              </div>
+              <div class="shield-tier-body">
+                <div><strong>Regulatory Source:</strong> California OEHHA Prop 65 &amp; US EPA TSCA</div>
+                <div id="tier-3-details" style="font-size: 11.5px; line-height: 1.5;">--</div>
+                <div class="shield-tier-action-box" id="tier-3-action-box">
+                  <strong>Market Access Action:</strong> <span id="tier-3-action-text">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: GHS & Hazards -->
+        <div class="tab-pane" id="tab-ghs">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">GHS SIGNAL WORD:</div>
+            <div id="dossier-signal-badge" class="tag-pill tag-svhc" style="font-size: 13px; font-weight: 700;">--</div>
+          </div>
+          <div class="ghs-box" id="dossier-ghs-pictos"></div>
+
+          <h4 style="font-size: 13px; color: var(--tron-cyan); margin: 16px 0 8px; font-family: var(--font-mono);">HAZARD STATEMENTS (H-CODES)</h4>
+          <table class="data-table">
+            <thead>
+              <tr><th>Code</th><th>Hazard Statement</th><th>Hazard Class</th></tr>
+            </thead>
+            <tbody id="ghs-hazard-tbody"></tbody>
+          </table>
+
+          <h4 style="font-size: 13px; color: var(--text-secondary); margin: 16px 0 8px; font-family: var(--font-mono);">PRECAUTIONARY STATEMENTS</h4>
+          <div id="dossier-precautions" style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
+
+        <!-- Tab 4: Toxicology -->
+        <div class="tab-pane" id="tab-toxicology">
+          <table class="data-table">
+            <tr><th>Acute Toxicity</th><td id="tox-acute">--</td></tr>
+            <tr><th>Carcinogenicity Classification</th><td id="tox-carc">--</td></tr>
+            <tr><th>Mutagenicity / Genotoxicity</th><td id="tox-muta">--</td></tr>
+            <tr><th>Reproductive &amp; Developmental Toxicity</th><td id="tox-repro">--</td></tr>
+            <tr><th>Endocrine Disruption Mechanism</th><td id="tox-ed">--</td></tr>
+            <tr><th>Neurotoxicity</th><td id="tox-neuro">--</td></tr>
+            <tr><th>Occupational Exposure Limits (OEL)</th><td id="tox-oel">--</td></tr>
+          </table>
+        </div>
+
+        <!-- Tab 5: Ecotoxicology -->
+        <div class="tab-pane" id="tab-ecotox">
+          <table class="data-table">
+            <tr><th>Aquatic Toxicity (Fish / Daphnia / Algae)</th><td id="ecotox-aquatic">--</td></tr>
+            <tr><th>Bioaccumulation Factor (BCF) &amp; log Kow</th><td id="ecotox-bcf">--</td></tr>
+            <tr><th>Environmental Persistence (Half-Life)</th><td id="ecotox-persistence">--</td></tr>
+            <tr><th>Water Mobility (Koc)</th><td id="ecotox-mobility">--</td></tr>
+            <tr><th>PBT / vPvB / PMT Status</th><td id="ecotox-pbt">--</td></tr>
+          </table>
+        </div>
+
+        <!-- Tab 6: Safety & Emergency Handling -->
+        <div class="tab-pane" id="tab-safety">
+          <table class="data-table">
+            <tr><th>First Aid Measures</th><td id="safety-firstaid">--</td></tr>
+            <tr><th>Personal Protective Equipment (PPE)</th><td id="safety-ppe">--</td></tr>
+            <tr><th>Firefighting &amp; Explosion Precautions</th><td id="safety-fire">--</td></tr>
+            <tr><th>Accidental Spill Containment</th><td id="safety-spill">--</td></tr>
+            <tr><th>Storage Incompatibilities</th><td id="safety-storage">--</td></tr>
+          </table>
+        </div>
+
+        <!-- Tab 7: Substitution Guidance -->
+        <div class="tab-pane" id="tab-substitution">
+          <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid var(--tron-amber); padding: 14px; border-radius: var(--radius-sm); margin-bottom: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--tron-amber); font-weight: 700; margin-bottom: 4px;">KEMI PRIO SUBSTITUTION DRIVER</div>
+            <div id="subst-driver" style="font-size: 13px; color: #fff;">--</div>
+          </div>
+          <h4 style="font-size: 13px; color: var(--tron-cyan); font-family: var(--font-mono); margin-bottom: 8px;">RECOMMENDED SAFER GREEN ALTERNATIVES</h4>
+          <div id="subst-alternatives-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <!-- Tab 8: CIRPASS-2 DPP -->
+        <div class="tab-pane" id="tab-cirpass">
+          <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--tron-green); padding: 14px; border-radius: var(--radius-sm); margin-bottom: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--tron-green); font-weight: 700; margin-bottom: 4px;">CIRPASS-2 DIGITAL PRODUCT PASSPORT (DPP) // ESPR ARTICLE 7 ALIGNMENT</div>
+            <div style="font-size: 13px; color: #fff;">
+              Standardized against the <strong>CIRPASS-2 Core Ontology (CO)</strong> for cross-sectoral product passports under the EU Ecodesign for Sustainable Products Regulation (ESPR).
+            </div>
+          </div>
+
+          <table class="data-table">
+            <tr><th>ESPR Concern Category</th><td id="cirpass-espr-cat" style="font-weight: 700; color: var(--tron-cyan);">--</td></tr>
+            <tr><th>Legal Basis</th><td id="cirpass-legal-basis">--</td></tr>
+            <tr><th>ESPR Reporting Threshold</th><td id="cirpass-threshold" style="color: var(--tron-amber); font-weight: 700;">--</td></tr>
+            <tr><th>Typical Product Locations</th><td id="cirpass-locations">--</td></tr>
+            <tr><th>Circularity &amp; Recycling Impact</th><td id="cirpass-recycling" style="color: var(--tron-crimson); font-weight: 700;">--</td></tr>
+            <tr><th>Mandatory Dismantling Instructions</th><td id="cirpass-dismantling">--</td></tr>
+            <tr><th>ECHA SCIP Dossier Candidate</th><td id="cirpass-scip">--</td></tr>
+          </table>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin: 18px 0 8px;">
+            <h4 style="font-size: 13px; color: var(--tron-green); font-family: var(--font-mono);">CIRPASS-2 COMPLIANT JSON-LD DPP FRAGMENT</h4>
+            <a id="cirpass-api-link" href="#" target="_blank" class="tron-btn" style="padding: 3px 8px; font-size: 10px;">OPEN API ENDPOINT &rarr;</a>
+          </div>
+          
+          <div class="code-box">
+            <button class="copy-btn" id="btn-copy-cirpass-jsonld">COPY JSON-LD</button>
+            <pre id="cirpass-jsonld-preview" style="white-space: pre-wrap; word-break: break-all; margin: 0;">--</pre>
+          </div>
+        </div>
+
+        <!-- Tab 9: DPP Products Reverse Lookup -->
+        <div class="tab-pane" id="tab-products">
+          <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid var(--tron-amber); padding: 14px; border-radius: var(--radius-sm); margin-bottom: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--tron-amber); font-weight: 700; margin-bottom: 4px;">REVERSE DPP PRODUCT DISCOVERY // CIRPASS-2 CIRCULAR REUSE</div>
+            <div style="font-size: 13px; color: #fff;">
+              The following registered circular product passports contain this Substance of Concern (SoC). Useful for recyclers, dismantlers, and brands tracing hazardous components across the supply chain.
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product Name &amp; Category</th>
+                <th>DPP Product URI</th>
+                <th>Component Location</th>
+                <th>Concentration (% w/w)</th>
+                <th>Threshold Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="reverse-products-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 10: Multi-Source Provenance -->
+        <div class="tab-pane" id="tab-provenance">
+          <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 14px;">
+            Standardized and cross-linked against the 6 core global and national chemical safety repositories:
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Database Source</th><th>Region / Authority</th><th>Status</th><th>Direct External Record</th></tr>
+            </thead>
+            <tbody id="provenance-tbody"></tbody>
+          </table>
+        </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: BOM COMPLIANCE AUDIT
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-compliance">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-green);">AUDIT //</span> 
+          <span>BILL OF MATERIALS (BOM) COMPLIANCE ENGINE</span>
+        </div>
+        <button class="modal-close" id="btn-close-compliance">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+          Paste CAS Registry Numbers below to run a multi-regional <strong>SOC-Shield</strong> audit across <strong>Tier 1 EU Legal Necessity</strong>, <strong>Tier 2 Sweden KemI PRIO Horizon Watch</strong>, and <strong>Tier 3 USA Prop 65 Export Expansion</strong>.
+        </p>
+        <textarea 
+          id="compliance-input" 
+          rows="5" 
+          style="width: 100%; background: #000; border: 1px solid var(--border-dim); border-radius: var(--radius-sm); color: var(--tron-cyan); font-family: var(--font-mono); font-size: 13px; padding: 12px; margin-bottom: 12px;"
+          placeholder="e.g. 71-43-2, 80-05-7, 117-81-7, 7439-92-1, 108-88-3"
+        >71-43-2, 80-05-7, 117-81-7, 7439-92-1, 50-00-0, 335-67-1</textarea>
+        
+        <button class="tron-btn tron-btn-primary" id="btn-run-compliance" style="width: 100%; justify-content: center;">
+          EXECUTE MULTI-REGIONAL SHIELD AUDIT
+        </button>
+
+        <div id="compliance-results-container" style="margin-top: 20px; display: none;">
+          <div id="compliance-summary-card" style="padding: 14px; border-radius: var(--radius-sm); margin-bottom: 14px; font-family: var(--font-mono); font-size: 13px;"></div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>CAS RN</th>
+                <th>Substance Name</th>
+                <th>Severity / Alert</th>
+                <th>🇪🇺 Tier 1 EU Gate</th>
+                <th>🇸🇪 Tier 2 KemI PRIO</th>
+                <th>🇺🇸 Tier 3 Prop 65</th>
+                <th>Action Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="compliance-tbody"></tbody>
+          </table>
+
+          <div style="margin-top: 14px; padding: 10px 14px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: var(--radius-sm); font-size: 11px; color: #fef3c7; line-height: 1.5;">
+            ⚖️ <strong>Legal Notice:</strong> This audit provides automated algorithmic pre-screening based on open regulatory lists. It does not constitute certified legal, chemical, or laboratory counsel. Independent verification against official government gazettes is required before finalizing DPP declarations. <a href="javascript:void(0)" onclick="openLegalModal()" style="color: var(--tron-amber); text-decoration: underline;">View Terms of Use</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: INGEST & ENRICH CHEMICAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-enrich">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-cyan);">INGEST //</span> 
+          <span>LIVE MULTI-DATABASE CHEMICAL HARMONIZER</span>
+        </div>
+        <button class="modal-close" id="btn-close-enrich">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+          Enter any CAS Registry Number (e.g. <code style="color: var(--tron-cyan);">110-54-3</code>, <code style="color: var(--tron-cyan);">1330-20-7</code>) or chemical name to fetch, resolve, and harmonize live across PubChem, HSDB, GHS, KemI PRIO, and CompTox.
+        </p>
+        <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+          <input 
+            type="text" 
+            id="enrich-input" 
+            class="search-input" 
+            placeholder="Enter CAS (e.g. 110-54-3) or Name (e.g. Hexane)..."
+          >
+          <button class="tron-btn tron-btn-primary" id="btn-execute-enrich" style="white-space: nowrap;">
+            FETCH &amp; INGEST
+          </button>
+        </div>
+
+        <div id="enrich-status-card" style="display: none; padding: 14px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 12px; background: rgba(0, 240, 255, 0.05); border: 1px solid var(--border-dim);">
+          <div id="enrich-status-text">Resolving from open repositories...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: MCP & API EXPLORER
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-mcp">
+    <div class="modal-dialog" style="max-width: 860px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-cyan);">INTEGRATION //</span> 
+          <span>OPEN REST API &amp; MODEL CONTEXT PROTOCOL (MCP)</span>
+        </div>
+        <button class="modal-close" id="btn-close-mcp">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="font-size: 14px; color: var(--tron-cyan); font-family: var(--font-mono); margin-bottom: 8px;">1. REST API ENDPOINTS</h4>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Open JSON and JSON-LD endpoints for external systems and DPPs:</p>
+        
+        <div class="code-box">
+          GET /api/substances?q=benzene&category=SVHC<br>
+          GET /api/substances/71-43-2<br>
+          POST /api/substances/enrich  { "identifier": "110-54-3" }<br>
+          POST /api/substances/check-compliance  { "substances": ["71-43-2", "80-05-7"] }<br>
+          GET /api/ontology (Returns canonical JSON-LD ontology)<br>
+          GET /api/export?format=csv
+        </div>
+
+        <h4 style="font-size: 14px; color: var(--tron-cyan); font-family: var(--font-mono); margin: 20px 0 8px;">2. MODEL CONTEXT PROTOCOL (MCP) JSON-RPC 2.0</h4>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">
+          Plug into Claude, Gemini, Antigravity, or any agent using standard MCP endpoint at <code>/api/mcp</code>.
+        </p>
+
+        <div class="code-box">
+<button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextSibling.textContent.trim())">COPY</button>
+{
+  "mcpServers": {
+    "whattio-soc-database": {
+      "url": "http://localhost:8080/api/mcp",
+      "tools": [
+        "soc_search",
+        "soc_get_substance",
+        "soc_check_compliance",
+        "soc_enrich_substance",
+        "soc_get_substitution",
+        "soc_query_ecotoxicity"
+      ]
+    }
+  }
+}
+        </div>
+
+        <h4 style="font-size: 14px; color: var(--tron-cyan); font-family: var(--font-mono); margin: 20px 0 8px;">3. EXAMPLE CURL QUERY</h4>
+        <div class="code-box">
+<button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextSibling.textContent.trim())">COPY</button>
+curl -X POST http://localhost:8080/api/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "soc_check_compliance",
+      "arguments": { "substances": ["71-43-2", "80-05-7"] }
+    },
+    "id": 1
+  }'
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DPP BUILDER STICKY TRAY (HUD)
+       ========================================================================= -->
+  <div class="dpp-builder-tray" id="dpp-builder-tray" style="display: none;">
+    <div class="tray-content">
+      <div class="tray-info">
+        <span class="pulse-indicator"></span>
+        <strong>⚡ DPP BUILDER:</strong>
+        <span id="tray-count" style="color: var(--tron-cyan); font-weight: 700;">0</span> SUBSTANCE(S) SELECTED
+      </div>
+      <div class="tray-actions">
+        <button class="tron-btn tron-btn-primary" id="btn-open-builder-modal">
+          <span>🛠</span> CONFIGURE &amp; INJECT INTO PRODUCT DPP
+        </button>
+        <button class="tron-btn" id="btn-clear-builder" style="border-color: rgba(255,255,255,0.2);">
+          CLEAR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: DPP SOC INJECTOR & BUILDER MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-builder">
+    <div class="modal-dialog" style="max-width: 900px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-cyan);">DPP BUILDER //</span> 
+          <span>INJECT SUBSTANCES OF CONCERN INTO PRODUCT PASSPORT</span>
+        </div>
+        <button class="modal-close" id="btn-close-builder">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+          Map selected Substances of Concern to a Digital Product Passport (DPP). If the manufacturer omitted chemical disclosures in delivery, inject component locations and concentrations to generate a fully compliant CIRPASS-2 JSON-LD passport fragment.
+        </p>
+
+        <!-- Target Product Form -->
+        <div style="background: rgba(10, 20, 36, 0.7); border: 1px solid var(--border-dim); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 16px;">
+          <h4 style="font-size: 13px; color: var(--tron-cyan); font-family: var(--font-mono); margin-bottom: 12px;">TARGET PRODUCT PASSPORT</h4>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label style="display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">TARGET DPP PRODUCT URI *</label>
+              <input type="text" id="builder-prod-uri" class="search-input" style="width: 100%;" placeholder="https://dpp.whattio.me/p/product-id-123">
+            </div>
+            <div>
+              <label style="display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">PRODUCT NAME *</label>
+              <input type="text" id="builder-prod-name" class="search-input" style="width: 100%;" placeholder="e.g. Urban Commuter Backpack">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+            <div>
+              <label style="display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">GTIN / EAN BARCODE</label>
+              <input type="text" id="builder-prod-gtin" class="search-input" style="width: 100%;" placeholder="e.g. 7350098760999">
+            </div>
+            <div>
+              <label style="display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">BRAND</label>
+              <input type="text" id="builder-prod-brand" class="search-input" style="width: 100%;" placeholder="e.g. whatt.io Equipment">
+            </div>
+            <div>
+              <label style="display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">CATEGORY</label>
+              <select id="builder-prod-category" class="search-input" style="width: 100%; background: #000; color: #fff;">
+                <option value="Textiles &amp; Apparel">Textiles &amp; Apparel</option>
+                <option value="Electronics &amp; ICT">Electronics &amp; ICT</option>
+                <option value="Batteries &amp; Energy">Batteries &amp; Energy</option>
+                <option value="Construction Products">Construction Products</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Packaging &amp; Plastics">Packaging &amp; Plastics</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Substances List -->
+        <h4 style="font-size: 13px; color: var(--tron-amber); font-family: var(--font-mono); margin-bottom: 10px;">COMPONENT &amp; CONCENTRATION MAPPINGS</h4>
+        <div id="builder-items-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <button class="tron-btn tron-btn-primary" id="btn-submit-builder" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px;">
+          ⚡ INJECT INTO DPP &amp; COMPILE CIRPASS-2 PASSPORT
+        </button>
+
+        <!-- Builder Result Area -->
+        <div id="builder-result-box" style="display: none; margin-top: 20px;">
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--tron-green); padding: 12px; border-radius: var(--radius-sm); margin-bottom: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--tron-green);">
+            ✓ Substances successfully mapped to DPP product! Generated CIRPASS-2 JSON-LD fragment:
+          </div>
+          <div class="code-box">
+            <button class="copy-btn" id="btn-copy-builder-json">COPY JSON-LD</button>
+            <pre id="builder-json-preview" style="white-space: pre-wrap; word-break: break-all; margin: 0;">--</pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 6: PRODUCT CHEMICAL PASSPORT VIEWER
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-product-passport">
+    <div class="modal-dialog" style="max-width: 860px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-cyan);">DPP PASSPORT //</span> 
+          <span id="prod-passport-name">Product Name</span>
+        </div>
+        <button class="modal-close" id="btn-close-product-passport">&times;</button>
+      </div>
+      <div class="modal-body" id="prod-passport-body">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 7: LEGAL DISCLAIMER & TERMS OF USE
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-legal" style="display: none;">
+    <div class="modal-dialog legal-modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-amber);">⚖️ LEGAL COMPLIANCE //</span> 
+          <span>DISCLAIMER &amp; TERMS OF USE</span>
+        </div>
+        <button class="modal-close" id="btn-close-legal" onclick="closeLegalModal()">&times;</button>
+      </div>
+      <div class="modal-body legal-modal-body">
+        
+        <div style="background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--tron-amber); padding: 14px 18px; border-radius: var(--radius-sm); margin-bottom: 20px;">
+          <strong style="color: var(--tron-amber); font-family: var(--font-mono); letter-spacing: 1px; display: block; margin-bottom: 4px;">
+            IMPORTANT NOTICE: OPEN AGGREGATION REPOSITORY
+          </strong>
+          whatt.io acts strictly as an open technical conduit aggregating raw regulatory data from official authorities (KemI, ECHA, US EPA). The data is served "AS IS" and "AS AVAILABLE" without warranty of any kind.
+        </div>
+
+        <div class="legal-section">
+          <h4 style="font-family: var(--font-mono); font-size: 14px; color: var(--tron-cyan); margin-bottom: 8px;">
+            § 1. Nature of Service and Data Provenance
+          </h4>
+          <p>The Substances of Concern (SOC) Database provided by whatt.io is an open-source aggregation service. The data contained herein is retrieved directly from official governmental and regulatory channels, including but not limited to the Swedish Chemicals Agency (KemI), the European Chemicals Agency (ECHA/EU), and relevant United States federal agencies.</p>
+          <p>whatt.io acts solely as a technical conduit; we do not alter, modify, curate, or validate the raw data provided by these official sources. The data is served "as-is" via API and MCP (Model Context Protocol) for the purpose of facilitating Digital Product Passport (DPP) compliance.</p>
+        </div>
+
+        <div class="legal-section" style="margin-top: 18px;">
+          <h4 style="font-family: var(--font-mono); font-size: 14px; color: var(--tron-cyan); margin-bottom: 8px;">
+            § 2. "As-Is" and "As-Available" Provision
+          </h4>
+          <p>The SOC Database is provided to the public and API consumers on an "AS IS" and "AS AVAILABLE" basis. whatt.io makes no representations or warranties of any kind, express or implied, regarding the completeness, accuracy, timeliness, or reliability of the information provided.</p>
+        </div>
+
+        <div class="legal-section" style="margin-top: 18px;">
+          <h4 style="font-family: var(--font-mono); font-size: 14px; color: var(--tron-amber); margin-bottom: 8px;">
+            § 3. Disclaimer of Warranties
+          </h4>
+          <p>To the maximum extent permitted by applicable law, whatt.io explicitly disclaims all warranties, including but not limited to:</p>
+          <ul style="padding-left: 20px; margin: 8px 0;">
+            <li><strong>Implied Warranties of Merchantability:</strong> No guarantee that the data is fit for a specific commercial purpose.</li>
+            <li><strong>Fitness for a Particular Purpose:</strong> No guarantee that the data will suffice for specific legal compliance audits.</li>
+            <li><strong>Accuracy &amp; Completeness:</strong> No warranty that the data is exhaustive or free from errors inherent in the source material.</li>
+            <li><strong>Uninterrupted Service:</strong> No guarantee that the API or website will be available without interruption.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" style="margin-top: 18px;">
+          <h4 style="font-family: var(--font-mono); font-size: 14px; color: var(--tron-crimson); margin-bottom: 8px;">
+            § 4. Limitation of Liability
+          </h4>
+          <p>Under no circumstances shall whatt.io, its founders, employees, or affiliates be held liable for any direct, indirect, incidental, consequential, or punitive damages arising out of the use of, or the inability to use, this database. This includes, but is not limited to, legal penalties, regulatory fines, product recalls, or financial losses resulting from a user's reliance on the data provided by this service.</p>
+        </div>
+
+        <div class="legal-section" style="margin-top: 18px;">
+          <h4 style="font-family: var(--font-mono); font-size: 14px; color: var(--tron-cyan); margin-bottom: 8px;">
+            § 5. User Responsibility and Duty to Verify
+          </h4>
+          <p>The use of the SOC Database is entirely at the user's own risk. Users are hereby notified that this database is a productivity tool and not a substitute for professional legal or chemical regulatory counsel.</p>
+          <p>It is the sole responsibility of the user to:</p>
+          <ul style="padding-left: 20px; margin: 8px 0;">
+            <li>Verify critical data against the original official source documents.</li>
+            <li>Ensure compliance with the latest versions of EU REACH, RoHS, and other applicable national laws.</li>
+            <li>Conduct independent audits before finalizing Digital Product Passports or regulatory filings.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" style="margin-top: 18px;">
+          <h4 style="font-family: var(--font-mono); font-size: 14px; color: var(--tron-cyan); margin-bottom: 8px;">
+            § 6. Open Source License
+          </h4>
+          <p>This database is provided free of charge as an open-source contribution to the circular economy. By accessing the data, the user agrees to these terms and acknowledges that whatt.io provides no guarantee of service continuity or data persistence.</p>
+        </div>
+
+      </div>
+      <div class="modal-footer legal-modal-footer">
+        <div class="legal-ack-wrapper">
+          <label class="legal-ack-label">
+            <input type="checkbox" id="legal-ack-checkbox" onchange="toggleLegalAck(this)">
+            <span>I acknowledge that the SOC database is an aggregation of official data provided "As-Is" without warranty.</span>
+          </label>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <a href="/legal" target="_blank" class="tron-btn" style="font-size: 11px; padding: 7px 12px;">
+            <span>📄</span> FULL PAGE (§ 1–§ 6)
+          </a>
+          <button class="tron-btn tron-btn-primary" id="btn-accept-legal" onclick="acceptLegalTerms()">
+            <span>✓</span> I ACCEPT &amp; UNDERSTAND
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 8: DATA PROVENANCE & UPSTREAM API AUDIT
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-provenance" style="display: none;">
+    <div class="modal-dialog legal-modal-dialog" style="max-width: 980px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-green);">🌐 DATA PROVENANCE //</span> 
+          <span>REGULATORY SNAPSHOT &amp; UPSTREAM API AUDIT</span>
+        </div>
+        <button class="modal-close" id="btn-close-provenance" onclick="closeProvenanceModal()">&times;</button>
+      </div>
+      <div class="modal-body legal-modal-body">
+        
+        <div style="background: rgba(16, 185, 129, 0.08); border-left: 4px solid var(--tron-green); padding: 14px 18px; border-radius: var(--radius-sm); margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <strong style="color: var(--tron-green); font-family: var(--font-mono); letter-spacing: 1px; display: block; margin-bottom: 2px;">
+                ACTIVE REGULATORY SNAPSHOT: v2026.12-official (STATUS: SYNCHRONIZED)
+              </strong>
+              <div style="font-size: 12px; color: var(--text-secondary);">
+                Master chemical intelligence aggregated and harmonized across 8 governmental, scientific, and European Commission repositories.
+              </div>
+            </div>
+            <span class="severity-pill-badge" style="background: rgba(16,185,129,0.2); border-color: var(--tron-green); color: var(--tron-green); font-size: 11px; padding: 4px 10px;">
+              8/8 FEEDS VERIFIED
+            </span>
+          </div>
+        </div>
+
+        <h4 style="font-family: var(--font-mono); font-size: 13px; color: var(--tron-cyan); margin-bottom: 10px; text-transform: uppercase;">
+          Upstream Chemical Registry Sources &amp; Acquisition Timestamps
+        </h4>
+
+        <div style="overflow-x: auto; margin-bottom: 24px;">
+          <table class="data-table" style="font-size: 12px;">
+            <thead>
+              <tr>
+                <th>Registry / API Feed</th>
+                <th>Jurisdiction</th>
+                <th>Regulatory Scope</th>
+                <th>Version / Batch</th>
+                <th>Date Acquired</th>
+                <th>Update Frequency</th>
+                <th>Official Register</th>
+              </tr>
+            </thead>
+            <tbody id="modal-provenance-tbody">
+              <!-- Populated dynamically from /api/provenance -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="legal-section">
+          <h4 style="font-family: var(--font-mono); font-size: 13px; color: var(--tron-cyan); margin-bottom: 8px;">
+            1. Why Acquisition Timestamps Matter (Preventing "Silent Drift")
+          </h4>
+          <p style="font-size: 12px; line-height: 1.6; color: var(--text-secondary);">
+            Chemical regulatory lists are living legal instruments. The European Chemicals Agency (ECHA) updates the REACH SVHC Candidate List bi-annually (every January and June), while California's OEHHA continuously adds compounds to Proposition 65. Because product compliance can change between manufacturing batches, every BOM Compliance Audit and CIRPASS-2 Passport export in whatt.io is permanently sealed with the active database snapshot version (e.g. <code>v2026.12-official</code>) to ensure defensibility during customs and market surveillance inspections.
+          </p>
+        </div>
+
+        <div class="legal-section" style="margin-top: 16px;">
+          <h4 style="font-family: var(--font-mono); font-size: 13px; color: var(--tron-amber); margin-bottom: 8px;">
+            2. Upstream Update &amp; Database Integrity Architecture
+          </h4>
+          <p style="font-size: 12px; line-height: 1.6; color: var(--text-secondary);">
+            To secure the database against upstream regulatory additions and API changes:
+          </p>
+          <ul style="padding-left: 20px; font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+            <li><strong>Automated Ingestion Workers:</strong> Periodic sync scripts poll official machine-readable releases (ECHA bulk datasets, KemI exports, and PubChem PUG-REST).</li>
+            <li><strong>Staging Validation:</strong> Ingestion runs in a dry-run staging environment to verify schema integrity and prevent chemical identifier regressions before committing to the master catalog.</li>
+            <li><strong>DPP Reverse Horizon Alerts:</strong> When an existing substance is upgraded in severity (e.g. candidate added to SVHC list), our system automatically flags registered circular products containing that CAS number in their Bill of Materials.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" style="margin-top: 16px;">
+          <h4 style="font-family: var(--font-mono); font-size: 13px; color: var(--tron-cyan); margin-bottom: 8px;">
+            3. Regulatory Disclaimer &amp; Verification Duty
+          </h4>
+          <p style="font-size: 12px; line-height: 1.6; color: var(--text-secondary);">
+            Per our Terms of Use (§ 5), users and enterprise auditors remain responsible for verifying critical findings against primary official authority gazettes prior to submitting regulatory filings or final CE/ESPR product declarations.
+          </p>
+        </div>
+
+      </div>
+      <div class="modal-footer legal-modal-footer">
+        <a href="/api/provenance" target="_blank" class="tron-btn" style="font-size: 11px; padding: 7px 12px;">
+          <span>⚡</span> GET /api/provenance JSON
+        </a>
+        <button class="tron-btn tron-btn-primary" onclick="closeProvenanceModal()">
+          <span>✓</span> CLOSE AUDIT LEDGER
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 9: AUDIENCE INTELLIGENCE & REGISTERED LEAD ROSTER (ADMIN & STAFF)
+       ========================================================================= -->
+  <div class="modal-overlay" id="modal-audience" style="display: none;">
+    <div class="modal-dialog audience-modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span style="color: var(--tron-cyan);">📊 AUDIENCE INTELLIGENCE //</span> 
+          <span>COMMUNITY GROWTH &amp; LEAD DISPATCH</span>
+        </div>
+        <button class="modal-close" id="btn-close-audience" onclick="closeAudienceModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Audience Top Telemetry Pods -->
+        <div class="audience-kpi-grid">
+          <div class="audience-kpi-card">
+            <span class="kpi-label">TOTAL REGISTERED COMMUNITY</span>
+            <span class="kpi-val" id="aud-stat-total">0</span>
+            <span class="kpi-hint">Free Verified Pass Holders</span>
+          </div>
+          <div class="audience-kpi-card">
+            <span class="kpi-label">NEWSLETTER OPT-IN LEADS</span>
+            <span class="kpi-val" id="aud-stat-subscribers" style="color: var(--tron-green);">0</span>
+            <span class="kpi-hint" id="aud-stat-rate">100% Subscriber Rate</span>
+          </div>
+          <div class="audience-kpi-card">
+            <span class="kpi-label">IDENTITY SYSTEM</span>
+            <span class="kpi-val" style="font-size: 16px; color: #cbd5e1;">whatt.io SSO v2</span>
+            <span class="kpi-hint">Sanctum Token Federation</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+          <h4 style="font-family: var(--font-mono); font-size: 12px; color: var(--tron-cyan); text-transform: uppercase; margin: 0;">
+            Audience Distribution by Professional Focus
+          </h4>
+        </div>
+        <div class="audience-role-tags" id="aud-roles-container">
+          <!-- Dynamically populated roles -->
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+          <h4 style="font-family: var(--font-mono); font-size: 12px; color: var(--tron-cyan); text-transform: uppercase; margin: 0;">
+            Recent Registered Members Roster
+          </h4>
+          <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">
+            Auto-synced with whatt.io Core
+          </span>
+        </div>
+
+        <div class="audience-table-wrap">
+          <table class="audience-table">
+            <thead>
+              <tr>
+                <th>NAME</th>
+                <th>WORK EMAIL</th>
+                <th>COMPANY / ORG</th>
+                <th>FOCUS / ROLE</th>
+                <th>NEWSLETTER</th>
+                <th>JOINED</th>
+                <th>LOGINS</th>
+              </tr>
+            </thead>
+            <tbody id="aud-table-body">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                  Loading audience intelligence...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <button type="button" class="tron-btn" onclick="exportAudienceCsv()" style="background: rgba(16, 185, 129, 0.15); border-color: var(--tron-green); color: var(--tron-green);">
+          <span>📥</span> EXPORT AUDIENCE CSV (LEADS)
+        </button>
+        <button type="button" class="tron-btn tron-btn-primary" onclick="closeAudienceModal()">
+          <span>✓</span> CLOSE CONSOLE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating "Back to Search" pill on scroll -->
+  <button id="btn-scroll-top" class="btn-scroll-top" aria-label="Back to Search" title="Scroll to top & search">
+    <span>↑ SEARCH</span>
+  </button>
+
+  <script src="js/splash_canvas.js?v=5.0.0"></script>
+  <script src="js/app.js?v=5.2.0"></script>
+</body>
+</html>

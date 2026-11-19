@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.asgaard.whattio.me/app-manifest/v1.0.json",
+  "id": "io.whatt.soc-shield",
+  "name": "SoC-Shield",
+  "version": "1.0.0",
+  "category": "dpp-compliance",
+  "distribution": {
+    "tiers": ["hosted", "self_hosted", "open_source"],
+    "license": "AGPL-3.0-only",
+    "commercialLicenseAvailable": true,
+    "repository": "https://github.com/whattio/soc-shield",
+    "hostedUrl": "https://whattio.app"
+  },
+  "provenance": {
+    "origin": "original",
+    "upstream": null,
+    "requiredNoticeFiles": ["LICENSE", "COMMERCIAL-LICENSE.md", "NOTICE"]
+  },
+  "runtime": {
+    "type": "docker_container",
+    "image": "ghcr.io/whattio/soc-shield:1.0.0",
+    "ui": {
+      "port": 8080,
+      "path": "/",
+      "embedMode": "iframe-sandbox"
+    },
+    "supportedHardware": ["x86_64-linux", "arm64-linux", "ventuno-q"]
+  },
+  "mcp": {
+    "protocolVersion": "2025-11-05",
+    "transport": "streamable-http",
+    "endpoint": "/api/mcp",
+    "toolNamespace": "soc",
+    "recommendedCouncilBots": ["Heimdal", "Paramus", "Legal"]
+  },
+  "sovereignty": {
+    "enclaveCompatible": true,
+    "networkPolicy": "airgap",
+    "egressAllowlist": [],
+    "vaultMounts": []
+  },
+  "dppContracts": {
+    "consumes": ["bom.cas-list.v1+json"],
+    "emits": ["cirpass2.dpp.v2+jsonld", "whattio.dpp.v2+jsonld", "echa.scip.v1+json"]
+  }
+}

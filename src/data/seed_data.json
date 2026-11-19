@@ -1,0 +1,901 @@
+[
+  {
+    "id": "cas-335-67-1",
+    "canonical_id": "335-67-1",
+    "identifiers": {
+      "cas_number": "335-67-1",
+      "ec_number": "206-397-9",
+      "preferred_name": "Perfluorooctanoic acid (PFOA)",
+      "iupac_name": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoic acid",
+      "synonyms": ["PFOA", "Pentadecafluorooctanoic acid", "Perfluoroheptanecarboxylic acid", "C8"],
+      "molecular_formula": "C8HF15O2",
+      "molecular_weight": 414.07,
+      "canonical_smiles": "C(=O)(C(C(C(C(C(C(F)(F)F)(F)F)(F)F)(F)F)(F)F)(F)F)O",
+      "inchikey": "SNGREZUHAYWORS-UHFFFAOYSA-N",
+      "pubchem_cid": 9554,
+      "dtxsid": "DTXSID8031865",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=9554&t=l"
+    },
+    "concern_categories": ["SVHC", "PFAS_FOREVER_CHEMICAL", "PBT_vPvB", "CMR_1A_1B", "ENDOCRINE_DISRUPTOR"],
+    "ghs_classification": {
+      "signal_word": "Danger",
+      "pictograms": [
+        { "code": "GHS06", "name": "Skull and Crossbones", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS06.svg" },
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" },
+        { "code": "GHS05", "name": "Corrosion", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS05.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H301", "text": "Toxic if swallowed", "hazard_class": "Acute Tox. 3" },
+        { "code": "H314", "text": "Causes severe skin burns and eye damage", "hazard_class": "Skin Corr. 1B" },
+        { "code": "H332", "text": "Harmful if inhaled", "hazard_class": "Acute Tox. 4" },
+        { "code": "H351", "text": "Suspected of causing cancer", "hazard_class": "Carc. 2" },
+        { "code": "H360D", "text": "May damage the unborn child", "hazard_class": "Repr. 1B" },
+        { "code": "H362", "text": "May cause harm to breast-fed children", "hazard_class": "Lact." },
+        { "code": "H372", "text": "Causes damage to liver and immune system through prolonged or repeated exposure", "hazard_class": "STOT RE 1" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P260", "text": "Do not breathe dust/fume/gas/mist/vapours/spray." },
+        { "code": "P280", "text": "Wear protective gloves/clothing/eye protection." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "Toxic for reproduction (Article 57c) and PBT (Article 57d)",
+        "inclusion_date": "2013-06-20"
+      },
+      "reach_annex_xiv": { "is_listed": false },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 68: Shall not be manufactured or placed on market as substance, constituent, or in mixture ≥ 25 ppb." },
+      "rohs_restricted": { "is_restricted": false },
+      "stockholm_pop": { "is_listed": true, "annex": "A" },
+      "us_tsca": { "active": true, "section_5_snur": true, "section_6_risk": true },
+      "california_prop65": { "is_listed": true, "toxicity_type": "cancer, developmental" }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["Reprotoxicity 1B", "PBT / vPvB", "Extremely persistent (PFAS)"],
+      "action_recommendation": "Phase out completely. Prohibited under Stockholm Convention."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": "200-500 mg/kg (rat)", "dermal_ld50": ">2000 mg/kg (rabbit)" },
+      "carcinogenicity": { "iarc_group": "1 (Carcinogenic to humans, updated 2023)", "ntp_status": "Evidence of Carcinogenicity", "epa_class": "Suggestive evidence", "is_carcinogenic": true },
+      "mutagenicity": { "is_mutagenic": false, "details": "Negative in bacterial reverse mutation assays; oxidative stress mediated DNA damage." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Known to reduce birth weight, impair mammary gland development, cause skeletal alterations." },
+      "endocrine_disruption": { "is_disruptor": true, "mechanism": "PPAR-alpha and PPAR-gamma activation, thyroid hormone disruption", "receptor_targets": ["PPARa", "PPARg", "Thyroid receptor"] },
+      "neurotoxicity": { "is_neurotoxic": true, "symptoms": "Altered neurodevelopment, behavioral hyperactivity in animal models." },
+      "occupational_exposure_limits": { "osha_pel": "None established", "acgih_tlv": "0.01 mg/m3 (TWA)", "niosh_rel": "Potential occupational carcinogen" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": "569 mg/L (Pimephales promelas)", "daphnia_48h_ec50": ">400 mg/L", "algae_72h_ec50": "43 mg/L" },
+      "bioaccumulation": { "bcf": "Protein-binding bioaccumulation in blood and liver; half-life in humans ~3.8 years", "log_kow": 4.5, "is_bioaccumulative": true },
+      "persistence": { "soil_half_life_days": 10000, "air_half_life_days": 365, "is_persistent": true },
+      "mobility": { "koc": "Moderate adsorption, high mobility in groundwater aquifers", "is_mobile": true },
+      "pbt_classification": { "is_pbt": true, "is_vpvb": true, "is_pmt": true }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Rinse immediately with copious water for at least 15 minutes. Seek emergency medical attention.",
+        "skin": "Remove contaminated clothing. Wash thoroughly with soap and water.",
+        "inhalation": "Move subject to fresh air immediately. Administer oxygen if breathing is difficult.",
+        "ingestion": "Do NOT induce vomiting. Seek immediate medical assistance."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "NIOSH-approved particulate respirator or supplied-air respirator.",
+        "hands": "Nitrile, neoprene, or butyl rubber chemical gloves.",
+        "eyes": "Chemical splash goggles and full face shield.",
+        "skin_body": "Impervious protective chemical suit."
+      },
+      "fire_explosion": {
+        "flash_point": "Non-flammable",
+        "autoignition_temp": "Not applicable",
+        "firefighting_media": "Use water spray, dry chemical, carbon dioxide or foam suitable for surrounding fire. Thermal breakdown releases toxic HF gas."
+      },
+      "spill_handling": {
+        "containment": "Dike area to prevent release to sewers or aquatic waterways. Collect using non-combustible absorbent.",
+        "neutralization": "Dispose via approved high-temperature hazardous incineration (>1100 deg C)."
+      },
+      "storage_conditions": "Store in sealed, original corrosion-resistant containers in a well-ventilated, secure area."
+    },
+    "substitution": {
+      "functional_uses": ["Surfactant", "Water/Oil Repellent", "Fluoropolymer Processing Aid", "Firefighting Foam"],
+      "hazard_driver": "Extreme environmental persistence (C-F bond), bioaccumulation, liver and developmental toxicity.",
+      "safer_alternatives": [
+        { "chemical_class": "Fluorine-Free Silicones and Hydrocarbons", "examples": ["Alkyl-modified polysiloxanes", "Dendritic polyurethane dispersions"], "benefit": "Biodegradable, non-persistent, non-toxic to aquatic life." },
+        { "chemical_class": "Bio-based water repellents", "examples": ["Fatty acid derivatives", "Chitosan coatings"], "benefit": "Renewable origin, rapid environmental degradation." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.005.817", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (Repro 1B, PBT, PFAS)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 9554, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID8031865", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 89, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["Reproductive toxicant", "Endocrine disruptor", "PBT", "Trade Union Priority"], "last_synced": "2026-09-10" }
+    }
+  },
+  {
+    "id": "cas-117-81-7",
+    "canonical_id": "117-81-7",
+    "identifiers": {
+      "cas_number": "117-81-7",
+      "ec_number": "204-211-0",
+      "preferred_name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+      "iupac_name": "bis(2-ethylhexyl) benzene-1,2-dicarboxylate",
+      "synonyms": ["DEHP", "Dioctyl phthalate", "DOP", "Di-2-ethylhexyl phthalate"],
+      "molecular_formula": "C24H38O4",
+      "molecular_weight": 390.56,
+      "canonical_smiles": "CCCCC(CC)COC(=O)C1=CC=CC=C1C(=O)OCC(CC)CCCC",
+      "inchikey": "BJQHLKABXJIVAM-UHFFFAOYSA-N",
+      "pubchem_cid": 8343,
+      "dtxsid": "DTXSID5020556",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=8343&t=l"
+    },
+    "concern_categories": ["SVHC", "ENDOCRINE_DISRUPTOR", "CMR_1A_1B"],
+    "ghs_classification": {
+      "signal_word": "Danger",
+      "pictograms": [
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H360FD", "text": "May damage fertility. May damage the unborn child", "hazard_class": "Repr. 1B" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P280", "text": "Wear protective gloves/clothing/eye protection." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "Toxic for reproduction (Article 57c) and Endocrine disrupting properties (Article 57f - environment & human health)",
+        "inclusion_date": "2008-10-28"
+      },
+      "reach_annex_xiv": { "is_listed": true, "sunset_date": "2015-02-21" },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 51: Shall not be used in toys, childcare articles, or consumer articles above 0.1% w/w." },
+      "rohs_restricted": { "is_restricted": true, "threshold": "0.1% w/w (RoHS 3 EU 2015/863)" },
+      "stockholm_pop": { "is_listed": false },
+      "us_tsca": { "active": true, "section_5_snur": false, "section_6_risk": true },
+      "california_prop65": { "is_listed": true, "toxicity_type": "cancer, developmental, male reproductive" }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["Reprotoxicity 1B", "Endocrine Disruptor"],
+      "action_recommendation": "Phase out. Authorisation required under REACH Annex XIV; restricted in electronics under RoHS."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": "30000 mg/kg (rat)", "dermal_ld50": "25000 mg/kg (rabbit)" },
+      "carcinogenicity": { "iarc_group": "2B (Possibly carcinogenic to humans)", "ntp_status": "Reasonably anticipated to be a human carcinogen", "epa_class": "B2 (Probable human carcinogen)", "is_carcinogenic": true },
+      "mutagenicity": { "is_mutagenic": false, "details": "Generally non-mutagenic in Ames tests." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Testicular toxicity, reduced sperm motility, anti-androgenic effects, hypospadias." },
+      "endocrine_disruption": { "is_disruptor": true, "mechanism": "Suppression of fetal Leydig cell testosterone biosynthesis, androgen receptor interference.", "receptor_targets": ["Androgen Receptor", "PPARa"] },
+      "neurotoxicity": { "is_neurotoxic": false, "symptoms": "No primary neurotoxic manifestations." },
+      "occupational_exposure_limits": { "osha_pel": "5 mg/m3", "acgih_tlv": "5 mg/m3 (TWA)", "niosh_rel": "5 mg/m3" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": ">0.16 mg/L (Oncorhynchus mykiss, limit of water solubility)", "daphnia_48h_ec50": ">0.16 mg/L", "algae_72h_ec50": ">0.1 mg/L" },
+      "bioaccumulation": { "bcf": "840 (Fish), log Kow 7.5", "log_kow": 7.5, "is_bioaccumulative": true },
+      "persistence": { "soil_half_life_days": 30, "air_half_life_days": 1, "is_persistent": false },
+      "mobility": { "koc": "Strongly adsorbs to soil and sediments, very low water mobility", "is_mobile": false },
+      "pbt_classification": { "is_pbt": false, "is_vpvb": false, "is_pmt": false }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Wash with clean water for 15 minutes.",
+        "skin": "Remove contaminated clothing and wash skin with soap.",
+        "inhalation": "Remove patient to fresh air.",
+        "ingestion": "Rinse mouth. Contact poison center if symptoms develop."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "Organic vapor respirator if mist or aerosols are generated.",
+        "hands": "Nitrile or PVC gloves.",
+        "eyes": "Safety glasses with side shields.",
+        "skin_body": "Protective lab coat or overalls."
+      },
+      "fire_explosion": {
+        "flash_point": "215 deg C",
+        "autoignition_temp": "390 deg C",
+        "firefighting_media": "Dry chemical, carbon dioxide, water fog."
+      },
+      "spill_handling": {
+        "containment": "Absorb on sand, vermiculite or clay. Shovel into approved hazardous waste drums.",
+        "neutralization": "Clean surface with mild detergent solution."
+      },
+      "storage_conditions": "Store away from strong oxidizers in a cool, well-ventilated location."
+    },
+    "substitution": {
+      "functional_uses": ["Plasticizer in PVC", "Medical Tubing", "Cable Sheathing", "Flooring", "Adhesives"],
+      "hazard_driver": "Anti-androgenic endocrine disruption, reproductive toxicity (Repr. 1B).",
+      "safer_alternatives": [
+        { "chemical_class": "Cyclohexanedicarboxylates", "examples": ["DINCH (Hexamoll DINCH)"], "benefit": "Non-aromatic, free of endocrine disrupting reproductive hazards." },
+        { "chemical_class": "Citrates", "examples": ["ATBC (Acetyl tributyl citrate)"], "benefit": "Bio-derived, food contact approved, non-toxic." },
+        { "chemical_class": "Terephthalates", "examples": ["DOTP (Dioctyl terephthalate)"], "benefit": "Para-orientation eliminates anti-androgenic toxicity." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.003.829", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (Repr. 1B, Endocrine Disruptor)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 8343, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID5020556", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 142, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["Endocrine disruptor", "Reproductive toxicant", "SIN List"], "last_synced": "2026-09-10" }
+    }
+  },
+  {
+    "id": "cas-80-05-7",
+    "canonical_id": "80-05-7",
+    "identifiers": {
+      "cas_number": "80-05-7",
+      "ec_number": "201-245-8",
+      "preferred_name": "Bisphenol A (BPA)",
+      "iupac_name": "4-[2-(4-hydroxyphenyl)propan-2-yl]phenol",
+      "synonyms": ["BPA", "4,4'-(propane-2,2-diyl)diphenol", "2,2-bis(4-hydroxyphenyl)propane"],
+      "molecular_formula": "C15H16O2",
+      "molecular_weight": 228.29,
+      "canonical_smiles": "CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O",
+      "inchikey": "IISBACLAFKSPIT-UHFFFAOYSA-N",
+      "pubchem_cid": 6623,
+      "dtxsid": "DTXSID6020194",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=6623&t=l"
+    },
+    "concern_categories": ["SVHC", "ENDOCRINE_DISRUPTOR", "CMR_1A_1B", "SENSITIZER_RESPIRATORY"],
+    "ghs_classification": {
+      "signal_word": "Danger",
+      "pictograms": [
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" },
+        { "code": "GHS05", "name": "Corrosion", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS05.svg" },
+        { "code": "GHS07", "name": "Exclamation Mark", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS07.svg" },
+        { "code": "GHS09", "name": "Environment", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS09.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H317", "text": "May cause an allergic skin reaction", "hazard_class": "Skin Sens. 1" },
+        { "code": "H318", "text": "Causes serious eye damage", "hazard_class": "Eye Dam. 1" },
+        { "code": "H335", "text": "May cause respiratory irritation", "hazard_class": "STOT SE 3" },
+        { "code": "H360F", "text": "May damage fertility", "hazard_class": "Repr. 1B" },
+        { "code": "H400", "text": "Very toxic to aquatic life", "hazard_class": "Aquatic Acute 1" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P280", "text": "Wear protective gloves/clothing/eye protection." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "Toxic for reproduction (Article 57c) and Endocrine disrupting properties (Article 57f - human health & environment)",
+        "inclusion_date": "2017-01-12"
+      },
+      "reach_annex_xiv": { "is_listed": false },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 66: Shall not be placed on the market in thermal paper in a concentration equal to or greater than 0.02% by weight." },
+      "rohs_restricted": { "is_restricted": false },
+      "stockholm_pop": { "is_listed": false },
+      "us_tsca": { "active": true, "section_5_snur": false, "section_6_risk": true },
+      "california_prop65": { "is_listed": true, "toxicity_type": "female reproductive, developmental" }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["Reprotoxicity 1B", "Endocrine Disruptor"],
+      "action_recommendation": "Phase out. Restricted in thermal paper and food contact materials."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": "3250 mg/kg (rat)", "dermal_ld50": "3000 mg/kg (rabbit)" },
+      "carcinogenicity": { "iarc_group": "3 (Not classifiable)", "ntp_status": "Clear evidence of endocrine-mediated adverse effects", "epa_class": "Not assessed", "is_carcinogenic": false },
+      "mutagenicity": { "is_mutagenic": false, "details": "Negative in genotoxicity assays." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Impaired ovarian function, reduced sperm count, uterine abnormalities, recurrent miscarriage." },
+      "endocrine_disruption": { "is_disruptor": true, "mechanism": "Binds to Estrogen Receptors ERa and ERb; antagonist at Androgen Receptor; thyroid disruptor.", "receptor_targets": ["ERa", "ERb", "GPER", "Androgen Receptor"] },
+      "neurotoxicity": { "is_neurotoxic": true, "symptoms": "Behavioral changes, impaired spatial memory in developmental rodent exposures." },
+      "occupational_exposure_limits": { "osha_pel": "None", "acgih_tlv": "None", "eu_oel": "2 mg/m3 (inhalable fraction)" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": "4.6 mg/L (Pimephales promelas)", "daphnia_48h_ec50": "10.2 mg/L", "algae_72h_ec50": "2.73 mg/L" },
+      "bioaccumulation": { "bcf": "67 (Fish), log Kow 3.4", "log_kow": 3.4, "is_bioaccumulative": false },
+      "persistence": { "soil_half_life_days": 4, "air_half_life_days": 0.2, "is_persistent": false },
+      "mobility": { "koc": "Moderate mobility in soil, leaches into groundwater", "is_mobile": true },
+      "pbt_classification": { "is_pbt": false, "is_vpvb": false, "is_pmt": false }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Rinse thoroughly with water for at least 15 minutes. Consult ophthalmologist.",
+        "skin": "Wash contaminated area with mild soap and water.",
+        "inhalation": "Move to fresh air. Provide respiratory support if coughing persists.",
+        "ingestion": "Rinse mouth. Drink plenty of water. Do not induce vomiting."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "Dust mask or HEPA particulate respirator.",
+        "hands": "Nitrile gloves.",
+        "eyes": "Safety goggles.",
+        "skin_body": "Protective work clothing."
+      },
+      "fire_explosion": {
+        "flash_point": "227 deg C",
+        "autoignition_temp": "510 deg C",
+        "firefighting_media": "Water spray, dry powder, foam."
+      },
+      "spill_handling": {
+        "containment": "Sweep up carefully to avoid dust cloud. Place in sealed containers for disposal.",
+        "neutralization": "Wipe area with damp cloth."
+      },
+      "storage_conditions": "Store in dry, well-ventilated space protected from light and heat."
+    },
+    "substitution": {
+      "functional_uses": ["Polycarbonate plastics", "Epoxy resin can coatings", "Thermal receipts", "Dental sealants"],
+      "hazard_driver": "Estrogen receptor agonist, endocrine disruption, reproductive toxicity.",
+      "safer_alternatives": [
+        { "chemical_class": "Bio-based Polycarbonates", "examples": ["Isosorbide-based polymers (DURABIO)"], "benefit": "Derived from starch/sorbitol, zero bisphenol structure, non-endocrine active." },
+        { "chemical_class": "Pergafast thermal developers", "examples": ["Pergafast 201 (Urea-based)"], "benefit": "Non-phenolic, non-endocrine active replacement in thermal receipts." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.001.133", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (Repr. 1B, Endocrine Disruptor)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 6623, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID6020194", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 210, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["Endocrine disruptor", "Reproductive toxicant", "Sensitizer"], "last_synced": "2026-09-10" }
+    }
+  },
+  {
+    "id": "cas-71-43-2",
+    "canonical_id": "71-43-2",
+    "identifiers": {
+      "cas_number": "71-43-2",
+      "ec_number": "200-753-7",
+      "preferred_name": "Benzene",
+      "iupac_name": "benzene",
+      "synonyms": ["Benzol", "Cyclohexatriene", "Phene", "Carbon oil"],
+      "molecular_formula": "C6H6",
+      "molecular_weight": 78.11,
+      "canonical_smiles": "C1=CC=CC=C1",
+      "inchikey": "UHOVQNZJYSORNB-UHFFFAOYSA-N",
+      "pubchem_cid": 241,
+      "dtxsid": "DTXSID3039242",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=241&t=l"
+    },
+    "concern_categories": ["SVHC", "CMR_1A_1B", "VOC", "NEUROTOXICANT"],
+    "ghs_classification": {
+      "signal_word": "Danger",
+      "pictograms": [
+        { "code": "GHS02", "name": "Flame", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS02.svg" },
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" },
+        { "code": "GHS07", "name": "Exclamation Mark", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS07.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H225", "text": "Highly flammable liquid and vapour", "hazard_class": "Flam. Liq. 2" },
+        { "code": "H304", "text": "May be fatal if swallowed and enters airways", "hazard_class": "Asp. Tox. 1" },
+        { "code": "H315", "text": "Causes skin irritation", "hazard_class": "Skin Irrit. 2" },
+        { "code": "H319", "text": "Causes serious eye irritation", "hazard_class": "Eye Irrit. 2" },
+        { "code": "H340", "text": "May cause genetic defects", "hazard_class": "Muta. 1B" },
+        { "code": "H350", "text": "May cause cancer (leukemia)", "hazard_class": "Carc. 1A" },
+        { "code": "H372", "text": "Causes damage to organs (hematopoietic system) through prolonged or repeated exposure", "hazard_class": "STOT RE 1" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P210", "text": "Keep away from heat, hot surfaces, sparks, open flames and other ignition sources. No smoking." },
+        { "code": "P280", "text": "Wear protective gloves/clothing/eye protection." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "Carcinogenic (Article 57a) and Mutagenic (Article 57b)",
+        "inclusion_date": "2008-10-28"
+      },
+      "reach_annex_xiv": { "is_listed": false },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 5: Shall not be used in toys or parts of toys where concentration exceeds 5 mg/kg, or in consumer products." },
+      "rohs_restricted": { "is_restricted": false },
+      "stockholm_pop": { "is_listed": false },
+      "us_tsca": { "active": true, "section_5_snur": false, "section_6_risk": true },
+      "california_prop65": { "is_listed": true, "toxicity_type": "cancer, developmental, male reproductive" }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["Carcinogenicity 1A", "Mutagenicity 1B"],
+      "action_recommendation": "Phase out completely in open industrial and consumer applications."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": "930 mg/kg (rat)", "dermal_ld50": ">9400 mg/kg (rabbit)", "inhalation_lc50": "10000 ppm/7h (rat)" },
+      "carcinogenicity": { "iarc_group": "1 (Carcinogenic to humans - Acute Myeloid Leukemia)", "ntp_status": "Known to be a human carcinogen", "epa_class": "A (Known human carcinogen)", "is_carcinogenic": true },
+      "mutagenicity": { "is_mutagenic": true, "details": "Induces chromosomal aberrations, sister chromatid exchanges, and micronuclei in bone marrow." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Fetotoxicity and low birth weight in animal inhalation studies." },
+      "endocrine_disruption": { "is_disruptor": false },
+      "neurotoxicity": { "is_neurotoxic": true, "symptoms": "Central nervous system depression, dizziness, headache, convulsions, coma." },
+      "occupational_exposure_limits": { "osha_pel": "1 ppm (8h TWA), 5 ppm (STEL)", "acgih_tlv": "0.5 ppm (TWA), 2.5 ppm (STEL)", "niosh_rel": "0.1 ppm (TWA)", "eu_oel": "0.66 mg/m3 (0.2 ppm)" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": "5.3 mg/L (Oncorhynchus mykiss)", "daphnia_48h_ec50": "10 mg/L", "algae_72h_ec50": "29 mg/L" },
+      "bioaccumulation": { "bcf": "13 (Fish), log Kow 2.13", "log_kow": 2.13, "is_bioaccumulative": false },
+      "persistence": { "soil_half_life_days": 16, "air_half_life_days": 2.5, "is_persistent": false },
+      "mobility": { "koc": "High mobility in sandy soils, leaches readily to groundwater", "is_mobile": true },
+      "pbt_classification": { "is_pbt": false, "is_vpvb": false, "is_pmt": false }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Flush eyes with water for at least 15 minutes holding eyelids apart. Seek immediate medical attention.",
+        "skin": "Immediately strip off contaminated clothes and flush skin with soap and running water.",
+        "inhalation": "Remove victim to fresh air. If not breathing, administer CPR. Seek hospital care immediately.",
+        "ingestion": "Aspiration hazard. DO NOT induce vomiting. Call emergency services immediately."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "Self-contained breathing apparatus (SCBA) or supplied-air respirator in enclosed areas.",
+        "hands": "Viton or PVA gloves (avoid nitrile/natural rubber which permeate benzene rapidly).",
+        "eyes": "Chemical splash goggles.",
+        "skin_body": "Flame-retardant, chemical-resistant antistatic suit."
+      },
+      "fire_explosion": {
+        "flash_point": "-11 deg C",
+        "autoignition_temp": "498 deg C",
+        "firefighting_media": "Dry chemical, carbon dioxide, aqueous film-forming foam (AFFF). Water spray may be ineffective."
+      },
+      "spill_handling": {
+        "containment": "Eliminate all ignition sources. Ground all equipment. Stop leak if safe to do so. Vapor suppression foam.",
+        "neutralization": "Absorb onto non-combustible material (diatomaceous earth)."
+      },
+      "storage_conditions": "Explosion-proof, grounded storage. Cool, well-ventilated, isolated from strong oxidizers."
+    },
+    "substitution": {
+      "functional_uses": ["Chemical intermediate in styrene, cumene, cyclohexane synthesis", "Historical solvent"],
+      "hazard_driver": "Bone marrow toxicity, myelodysplastic syndrome, Acute Myeloid Leukemia (Carc. 1A).",
+      "safer_alternatives": [
+        { "chemical_class": "Aliphatic Esters and Carbonates", "examples": ["Ethyl lactate", "Dimethyl carbonate"], "benefit": "Non-carcinogenic, low VOC, biodegradable solvents." },
+        { "chemical_class": "Cycloalkanes", "examples": ["Cyclohexane", "Methylcyclohexane"], "benefit": "Free of aromatic leukemogenic benzene ring." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.000.686", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (Carc 1A, Muta 1B)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 241, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID3039242", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 312, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["Carcinogen", "Mutagen", "VOC", "Trade Union Priority"], "last_synced": "2026-09-10" }
+    }
+  },
+  {
+    "id": "cas-7440-43-9",
+    "canonical_id": "7440-43-9",
+    "identifiers": {
+      "cas_number": "7440-43-9",
+      "ec_number": "231-152-8",
+      "preferred_name": "Cadmium",
+      "iupac_name": "cadmium",
+      "synonyms": ["Cadmium metal", "Colloidal cadmium", "C.I. 77180"],
+      "molecular_formula": "Cd",
+      "molecular_weight": 112.41,
+      "canonical_smiles": "[Cd]",
+      "inchikey": "BDZYYWOLJNNNQR-UHFFFAOYSA-N",
+      "pubchem_cid": 23973,
+      "dtxsid": "DTXSID2023933",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=23973&t=l"
+    },
+    "concern_categories": ["SVHC", "HEAVY_METAL", "CMR_1A_1B", "ECOTOXIC_AQUATIC"],
+    "ghs_classification": {
+      "signal_word": "Danger",
+      "pictograms": [
+        { "code": "GHS06", "name": "Skull and Crossbones", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS06.svg" },
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" },
+        { "code": "GHS09", "name": "Environment", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS09.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H330", "text": "Fatal if inhaled", "hazard_class": "Acute Tox. 2" },
+        { "code": "H341", "text": "Suspected of causing genetic defects", "hazard_class": "Muta. 2" },
+        { "code": "H350", "text": "May cause cancer (lung, prostate, kidney)", "hazard_class": "Carc. 1B" },
+        { "code": "H361fd", "text": "Suspected of damaging fertility. Suspected of damaging the unborn child", "hazard_class": "Repr. 2" },
+        { "code": "H372", "text": "Causes damage to kidneys and bones (Itai-itai disease) through prolonged exposure", "hazard_class": "STOT RE 1" },
+        { "code": "H410", "text": "Very toxic to aquatic life with long lasting effects", "hazard_class": "Aquatic Chronic 1" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P260", "text": "Do not breathe dust/fume." },
+        { "code": "P273", "text": "Avoid release to the environment." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "Carcinogenic (Article 57a) and Equivalent level of concern with probable serious effects to human health",
+        "inclusion_date": "2013-06-20"
+      },
+      "reach_annex_xiv": { "is_listed": false },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 23: Restriction in plastics, paints, brazing alloys, jewelry (0.01% / 100 mg/kg limit)." },
+      "rohs_restricted": { "is_restricted": true, "threshold": "0.01% (100 ppm) w/w" },
+      "stockholm_pop": { "is_listed": false },
+      "us_tsca": { "active": true, "section_5_snur": false, "section_6_risk": true },
+      "california_prop65": { "is_listed": true, "toxicity_type": "cancer, developmental, male reproductive" }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["Carcinogenicity 1B", "High Chronic Toxicity", "Heavy Metal"],
+      "action_recommendation": "Phase out. Strict 100 ppm limit under RoHS; restricted under REACH Annex XVII."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": "2330 mg/kg (rat)", "inhalation_lc50": "25 mg/m3/30min (rat, fume)" },
+      "carcinogenicity": { "iarc_group": "1 (Carcinogenic to humans)", "ntp_status": "Known to be a human carcinogen", "epa_class": "B1 (Probable human carcinogen)", "is_carcinogenic": true },
+      "mutagenicity": { "is_mutagenic": true, "details": "Inhibits DNA mismatch repair enzymes, produces chromosomal aberrations." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Placental damage, reduced fetal birth weight, testicular necrosis." },
+      "endocrine_disruption": { "is_disruptor": true, "mechanism": "Metalloestrogen mimicking 17beta-estradiol", "receptor_targets": ["ERa"] },
+      "neurotoxicity": { "is_neurotoxic": true, "symptoms": "Peripheral neuropathy, olfactory impairment." },
+      "occupational_exposure_limits": { "osha_pel": "0.005 mg/m3", "acgih_tlv": "0.01 mg/m3 (inhalable), 0.002 mg/m3 (respirable)", "niosh_rel": "Lowest feasible concentration", "eu_oel": "0.001 mg/m3 (inhalable)" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": "0.002 mg/L (Salmo gairdneri)", "daphnia_48h_ec50": "0.024 mg/L", "algae_72h_ec50": "0.07 mg/L" },
+      "bioaccumulation": { "bcf": "900-3000 (Mollusks/Crustaceans), human biological half-life 10-30 years", "log_kow": 0.0, "is_bioaccumulative": true },
+      "persistence": { "soil_half_life_days": 99999, "air_half_life_days": 99999, "is_persistent": true },
+      "mobility": { "koc": "Mobility strongly pH-dependent; highly mobile in acidic soils", "is_mobile": true },
+      "pbt_classification": { "is_pbt": true, "is_vpvb": true, "is_pmt": false }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Rinse with copious water for 15 minutes. Seek medical care.",
+        "skin": "Wash with soap and water.",
+        "inhalation": "Immediate removal from exposure. Administer oxygen. Monitor for delayed chemical pneumonitis.",
+        "ingestion": "Seek immediate medical attention. Gastric lavage and chelation therapy (EDTA) may be required."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "HEPA-filtered positive pressure powered air-purifying respirator (PAPR).",
+        "hands": "Heavy-duty nitrile or leather work gloves.",
+        "eyes": "Safety goggles and face shield.",
+        "skin_body": "Protective coveralls with shoe covers."
+      },
+      "fire_explosion": {
+        "flash_point": "Non-flammable in bulk; finely divided powder may be pyrophoric",
+        "autoignition_temp": "Not applicable",
+        "firefighting_media": "Use Class D dry powder extinguishers (metal fires). NEVER use water on burning cadmium powder."
+      },
+      "spill_handling": {
+        "containment": "Use HEPA vacuum equipment. Do NOT dry sweep.",
+        "neutralization": "Package in labeled hazardous toxic waste drums for recovery or stabilization."
+      },
+      "storage_conditions": "Keep containers tightly closed in dry, cool room with mechanical exhaust."
+    },
+    "substitution": {
+      "functional_uses": ["Electroplating corrosion resistance", "Ni-Cd batteries", "Plastics heat stabilizers", "Pigments (cadmium yellow/red)"],
+      "hazard_driver": "Extreme renal accumulation (beta-2-microglobulinuria), bone osteomalacia, lung cancer (Carc. 1B).",
+      "safer_alternatives": [
+        { "chemical_class": "Zinc and Zinc-Nickel Plating", "examples": ["Zinc-Nickel (Zn-Ni) electroplating"], "benefit": "Equivalent or superior galvanic corrosion resistance without toxic heavy metal accumulation." },
+        { "chemical_class": "Calcium-Zinc Stabilizers", "examples": ["Ca-Zn stearates in PVC"], "benefit": "Completely non-toxic, food-grade compliant plastic stabilization." },
+        { "chemical_class": "Lithium-Ion / LiFePO4", "examples": ["LiFePO4 battery chemistry"], "benefit": "Replaces toxic Ni-Cd with high energy density and zero heavy metal leaching." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.028.321", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (Carc 1B, High Chronic Toxicity)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 23973, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID2023933", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 520, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["Carcinogen", "Mutagen", "Reproductive toxicant", "Heavy Metal", "RoHS"], "last_synced": "2026-09-10" }
+    }
+  },
+  {
+    "id": "cas-7439-92-1",
+    "canonical_id": "7439-92-1",
+    "identifiers": {
+      "cas_number": "7439-92-1",
+      "ec_number": "231-100-4",
+      "preferred_name": "Lead",
+      "iupac_name": "lead",
+      "synonyms": ["Plumbum", "Lead metal", "C.I. 77575"],
+      "molecular_formula": "Pb",
+      "molecular_weight": 207.2,
+      "canonical_smiles": "[Pb]",
+      "inchikey": "WABYNOANWVJYSO-UHFFFAOYSA-N",
+      "pubchem_cid": 5352425,
+      "dtxsid": "DTXSID6023998",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=5352425&t=l"
+    },
+    "concern_categories": ["SVHC", "HEAVY_METAL", "CMR_1A_1B", "NEUROTOXICANT"],
+    "ghs_classification": {
+      "signal_word": "Danger",
+      "pictograms": [
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" },
+        { "code": "GHS07", "name": "Exclamation Mark", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS07.svg" },
+        { "code": "GHS09", "name": "Environment", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS09.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H360FD", "text": "May damage fertility. May damage the unborn child", "hazard_class": "Repr. 1A" },
+        { "code": "H362", "text": "May cause harm to breast-fed children", "hazard_class": "Lact." },
+        { "code": "H372", "text": "Causes damage to central nervous system, kidneys and blood system through prolonged exposure", "hazard_class": "STOT RE 1" },
+        { "code": "H410", "text": "Very toxic to aquatic life with long lasting effects", "hazard_class": "Aquatic Chronic 1" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P260", "text": "Do not breathe dust/fume." },
+        { "code": "P280", "text": "Wear protective gloves/clothing/eye protection." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "Toxic for reproduction (Article 57c)",
+        "inclusion_date": "2018-06-27"
+      },
+      "reach_annex_xiv": { "is_listed": false },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 63: Restricted in jewelry, articles supplied to general public that may be mouthed by children (0.05% limit)." },
+      "rohs_restricted": { "is_restricted": true, "threshold": "0.1% (1000 ppm) w/w" },
+      "stockholm_pop": { "is_listed": false },
+      "us_tsca": { "active": true, "section_5_snur": false, "section_6_risk": true },
+      "california_prop65": { "is_listed": true, "toxicity_type": "cancer, developmental, male/female reproductive" }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["Reprotoxicity 1A", "Neurotoxicity", "Heavy Metal"],
+      "action_recommendation": "Phase out. Strict limits under RoHS and REACH Annex XVII; zero safe blood lead level in children."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": "No acute LD50 in rats due to cumulative kinetics", "inhalation_lc50": "Lead fume toxic at >0.1 mg/m3" },
+      "carcinogenicity": { "iarc_group": "2B (Possibly carcinogenic to humans)", "ntp_status": "Reasonably anticipated to be a human carcinogen", "epa_class": "B2 (Probable human carcinogen)", "is_carcinogenic": true },
+      "mutagenicity": { "is_mutagenic": true, "details": "Clastogenic in human lymphocytes at elevated blood lead levels." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Spontaneous abortions, low birth weight, male oligospermia and asthenospermia." },
+      "endocrine_disruption": { "is_disruptor": false },
+      "neurotoxicity": { "is_neurotoxic": true, "symptoms": "Irreversible cognitive impairment, IQ loss, ADHD in children; encephalopathy and peripheral motor neuropathy in adults." },
+      "occupational_exposure_limits": { "osha_pel": "0.05 mg/m3 (8h TWA)", "acgih_tlv": "0.05 mg/m3 (TWA)", "niosh_rel": "0.05 mg/m3", "eu_oel": "0.03 mg/m3" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": "0.14 mg/L (Oncorhynchus mykiss)", "daphnia_48h_ec50": "0.07 mg/L", "algae_72h_ec50": "0.05 mg/L" },
+      "bioaccumulation": { "bcf": "High bioaccumulation in aquatic organisms and bone tissue; half-life in human bone >20 years", "log_kow": 0.0, "is_bioaccumulative": true },
+      "persistence": { "soil_half_life_days": 99999, "air_half_life_days": 99999, "is_persistent": true },
+      "mobility": { "koc": "Strongly bound to soil organic matter; mobility increases in acidic runoff", "is_mobile": false },
+      "pbt_classification": { "is_pbt": true, "is_vpvb": true, "is_pmt": false }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Rinse with clean water for 15 minutes.",
+        "skin": "Wash thoroughly with soap and water.",
+        "inhalation": "Remove to fresh air immediately. Seek medical advice.",
+        "ingestion": "Seek immediate emergency medical advice. Chelation therapy (DMSA/EDTA) indicated if blood lead is elevated."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "NIOSH-approved P100 particulate respirator.",
+        "hands": "Nitrile or heavy leather work gloves.",
+        "eyes": "Safety glasses with side shields.",
+        "skin_body": "Disposable protective coveralls."
+      },
+      "fire_explosion": {
+        "flash_point": "Non-flammable",
+        "autoignition_temp": "Not applicable",
+        "firefighting_media": "Use dry chemical or water spray appropriate to surrounding fire."
+      },
+      "spill_handling": {
+        "containment": "Use HEPA-filtered vacuum or wet mopping. No dry sweeping.",
+        "neutralization": "Dispose as regulated hazardous toxic waste."
+      },
+      "storage_conditions": "Store in clean, dry area away from food, drink, and animal feeding stuffs."
+    },
+    "substitution": {
+      "functional_uses": ["Soldering alloys in electronics", "Lead-acid batteries", "Ammunition", "Radiation shielding"],
+      "hazard_driver": "Severe developmental neurotoxicity, irreversible IQ loss, reproductive toxicity (Repr. 1A).",
+      "safer_alternatives": [
+        { "chemical_class": "Lead-Free Solder Alloys", "examples": ["SAC305 (Sn-Ag-Cu)", "Sn-Cu-Ni alloys"], "benefit": "Complies with RoHS directive; eliminates toxic lead dross." },
+        { "chemical_class": "Tungsten and Bismuth Composites", "examples": ["Bismuth-tin alloys", "Tungsten polymers"], "benefit": "High density non-toxic radiation shielding and lead-free shot." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.028.273", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (Repr 1A, Neurotoxicant)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 5352425, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID6023998", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 640, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["Reproductive toxicant", "Neurotoxicant", "Heavy Metal", "RoHS"], "last_synced": "2026-09-10" }
+    }
+  },
+  {
+    "id": "cas-1163-19-5",
+    "canonical_id": "1163-19-5",
+    "identifiers": {
+      "cas_number": "1163-19-5",
+      "ec_number": "214-604-9",
+      "preferred_name": "Decabromodiphenyl ether (DecaBDE)",
+      "iupac_name": "1,2,3,4,5-pentabromo-6-(2,3,4,5,6-pentabromophenoxy)benzene",
+      "synonyms": ["DecaBDE", "Bis(pentabromophenyl) ether", "DeBDE"],
+      "molecular_formula": "C12Br10O",
+      "molecular_weight": 959.17,
+      "canonical_smiles": "C1(=C(C(=C(C(=C1Br)Br)Br)Br)Br)OC2=C(C(=C(C(=C2Br)Br)Br)Br)Br",
+      "inchikey": "VELLYMRGYEIRHG-UHFFFAOYSA-N",
+      "pubchem_cid": 14387,
+      "dtxsid": "DTXSID5024036",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=14387&t=l"
+    },
+    "concern_categories": ["SVHC", "PBT_vPvB", "CMR_1A_1B", "ENDOCRINE_DISRUPTOR"],
+    "ghs_classification": {
+      "signal_word": "Warning",
+      "pictograms": [
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" },
+        { "code": "GHS09", "name": "Environment", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS09.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H351", "text": "Suspected of causing cancer", "hazard_class": "Carc. 2" },
+        { "code": "H361", "text": "Suspected of damaging fertility or the unborn child", "hazard_class": "Repr. 2" },
+        { "code": "H410", "text": "Very toxic to aquatic life with long lasting effects", "hazard_class": "Aquatic Chronic 1" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P273", "text": "Avoid release to the environment." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "PBT (Article 57d) and vPvB (Article 57e)",
+        "inclusion_date": "2012-12-19"
+      },
+      "reach_annex_xiv": { "is_listed": false },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 67: Banned in manufacture, placing on market or use as a constituent or in articles ≥ 0.1%." },
+      "rohs_restricted": { "is_restricted": true, "threshold": "0.1% (PBDE category)" },
+      "stockholm_pop": { "is_listed": true, "annex": "A" },
+      "us_tsca": { "active": true, "section_5_snur": false, "section_6_risk": true },
+      "california_prop65": { "is_listed": false }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["PBT / vPvB", "Persistent Organic Pollutant"],
+      "action_recommendation": "Phase out globally under Stockholm Convention; banned under RoHS and REACH."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": ">5000 mg/kg (rat)", "dermal_ld50": ">2000 mg/kg (rabbit)" },
+      "carcinogenicity": { "iarc_group": "3 (Not classifiable)", "ntp_status": "Some evidence of carcinogenic activity in rats", "epa_class": "Suggestive evidence", "is_carcinogenic": false },
+      "mutagenicity": { "is_mutagenic": false, "details": "Negative in Salmonella and in vitro mammalian chromosome assays." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Degrades photolytically into lower-brominated toxic congeners; impairs thyroid hormones in offspring." },
+      "endocrine_disruption": { "is_disruptor": true, "mechanism": "Thyroid hormone receptor competition; disrupts circulating T3 and T4 levels.", "receptor_targets": ["Thyroid Receptor"] },
+      "neurotoxicity": { "is_neurotoxic": true, "symptoms": "Developmental neurotoxicity, locomotor impairment." },
+      "occupational_exposure_limits": { "osha_pel": "None", "acgih_tlv": "None", "eu_oel": "5 mg/m3" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": ">500 mg/L (limit of solubility)", "daphnia_48h_ec50": ">500 mg/L", "algae_72h_ec50": ">1 mg/L" },
+      "bioaccumulation": { "bcf": "Debrominates to highly bioaccumulative penta- and octa-BDEs; biomagnifies in apex predators", "log_kow": 9.97, "is_bioaccumulative": true },
+      "persistence": { "soil_half_life_days": 1000, "air_half_life_days": 100, "is_persistent": true },
+      "mobility": { "koc": "Immobile in soils; transported globally adsorbed to atmospheric airborne particulates", "is_mobile": false },
+      "pbt_classification": { "is_pbt": true, "is_vpvb": true, "is_pmt": false }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Rinse with water.",
+        "skin": "Wash with soap and water.",
+        "inhalation": "Move to fresh air.",
+        "ingestion": "Rinse mouth."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "Particulate respirator.",
+        "hands": "Nitrile gloves.",
+        "eyes": "Safety goggles.",
+        "skin_body": "Protective coverall."
+      },
+      "fire_explosion": {
+        "flash_point": "Non-flammable",
+        "autoignition_temp": "Not applicable",
+        "firefighting_media": "Use water spray or dry chemical. Combustion generates highly toxic polybrominated dibenzodioxins and furans (PBDD/F)."
+      },
+      "spill_handling": {
+        "containment": "Collect with vacuum equipped with HEPA filter. Prevent release to drains.",
+        "neutralization": "Hazardous waste incineration at verified high temperatures."
+      },
+      "storage_conditions": "Store in dry place in original packaging."
+    },
+    "substitution": {
+      "functional_uses": ["Flame retardant in plastics (HIPS, ABS)", "Textile back-coatings", "Electrical enclosures"],
+      "hazard_driver": "Debromination into toxic persistent bioaccumulative PBDEs, thyroid disruption, global environmental ubiquity.",
+      "safer_alternatives": [
+        { "chemical_class": "Mineral Flame Retardants", "examples": ["Aluminium trihydroxide (ATH)", "Magnesium hydroxide (MDH)"], "benefit": "Non-halogenated, zero bioaccumulation, releases water vapor when heated." },
+        { "chemical_class": "Organophosphorus Flame Retardants", "examples": ["Aluminium diethylphosphinate (Alpi)", "DOPO derivatives"], "benefit": "Non-halogenated, halogen-free compliant, high thermal stability." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.013.278", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (PBT / vPvB, POP)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 14387, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID5024036", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 94, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["PBT", "Endocrine disruptor", "RoHS", "Stockholm POP"], "last_synced": "2026-09-10" }
+    }
+  },
+  {
+    "id": "cas-79-01-6",
+    "canonical_id": "79-01-6",
+    "identifiers": {
+      "cas_number": "79-01-6",
+      "ec_number": "201-167-4",
+      "preferred_name": "Trichloroethylene (TCE)",
+      "iupac_name": "1,1,2-trichloroethene",
+      "synonyms": ["TCE", "Trichloroethene", "Tri", "Acetylene trichloride"],
+      "molecular_formula": "C2HCl3",
+      "molecular_weight": 131.38,
+      "canonical_smiles": "C(=C(Cl)Cl)Cl",
+      "inchikey": "XSTYXBARUZAHBT-UHFFFAOYSA-N",
+      "pubchem_cid": 6575,
+      "dtxsid": "DTXSID0021383",
+      "structure_2d_url": "https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=6575&t=l"
+    },
+    "concern_categories": ["SVHC", "CMR_1A_1B", "VOC", "NEUROTOXICANT"],
+    "ghs_classification": {
+      "signal_word": "Danger",
+      "pictograms": [
+        { "code": "GHS08", "name": "Health Hazard", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS08.svg" },
+        { "code": "GHS07", "name": "Exclamation Mark", "svg_url": "https://pubchem.ncbi.nlm.nih.gov/images/ghs/GHS07.svg" }
+      ],
+      "hazard_statements": [
+        { "code": "H315", "text": "Causes skin irritation", "hazard_class": "Skin Irrit. 2" },
+        { "code": "H319", "text": "Causes serious eye irritation", "hazard_class": "Eye Irrit. 2" },
+        { "code": "H336", "text": "May cause drowsiness or dizziness", "hazard_class": "STOT SE 3" },
+        { "code": "H341", "text": "Suspected of causing genetic defects", "hazard_class": "Muta. 2" },
+        { "code": "H350", "text": "May cause cancer (kidney, liver, non-Hodgkin lymphoma)", "hazard_class": "Carc. 1B" },
+        { "code": "H412", "text": "Harmful to aquatic life with long lasting effects", "hazard_class": "Aquatic Chronic 3" }
+      ],
+      "precautionary_statements": [
+        { "code": "P201", "text": "Obtain special instructions before use." },
+        { "code": "P261", "text": "Avoid breathing vapours." },
+        { "code": "P280", "text": "Wear protective gloves/clothing/eye protection." }
+      ]
+    },
+    "regulatory_status": {
+      "echa_svhc": {
+        "is_listed": true,
+        "reason": "Carcinogenic (Article 57a)",
+        "inclusion_date": "2010-06-18"
+      },
+      "reach_annex_xiv": { "is_listed": true, "sunset_date": "2016-04-21" },
+      "reach_annex_xvii": { "is_restricted": true, "condition_summary": "Entry 28: Shall not be placed on market for supply to general public." },
+      "rohs_restricted": { "is_restricted": false },
+      "stockholm_pop": { "is_listed": false },
+      "us_tsca": { "active": true, "section_5_snur": false, "section_6_risk": true },
+      "california_prop65": { "is_listed": true, "toxicity_type": "cancer, developmental, male reproductive" }
+    },
+    "prio_status": {
+      "priority_level": "Phase-out",
+      "criteria_triggered": ["Carcinogenicity 1B", "Mutagenicity 2"],
+      "action_recommendation": "Phase out. Authorisation required under REACH Annex XIV."
+    },
+    "toxicology": {
+      "acute_toxicity": { "oral_ld50": "4920 mg/kg (rat)", "dermal_ld50": ">20000 mg/kg (rabbit)", "inhalation_lc50": "12500 ppm/4h (rat)" },
+      "carcinogenicity": { "iarc_group": "1 (Carcinogenic to humans - Renal cell carcinoma)", "ntp_status": "Known to be a human carcinogen", "epa_class": "Carcinogenic to humans", "is_carcinogenic": true },
+      "mutagenicity": { "is_mutagenic": true, "details": "Genotoxic metabolites (DCVC) induce DNA breaks in renal tubule cells." },
+      "reproductive_toxicity": { "is_toxic": true, "details": "Congenital cardiac malformations in prenatal exposures." },
+      "endocrine_disruption": { "is_disruptor": false },
+      "neurotoxicity": { "is_neurotoxic": true, "symptoms": "Trigeminal nerve sensory impairment, cranial neuropathy, ataxia, narcosis." },
+      "occupational_exposure_limits": { "osha_pel": "100 ppm (TWA), 200 ppm (Ceiling)", "acgih_tlv": "10 ppm (TWA), 25 ppm (STEL)", "niosh_rel": "Lowest feasible concentration", "eu_oel": "54.7 mg/m3 (10 ppm)" }
+    },
+    "ecotoxicology": {
+      "aquatic_toxicity": { "fish_96h_lc50": "41 mg/L (Pimephales promelas)", "daphnia_48h_ec50": "18 mg/L", "algae_72h_ec50": "36.5 mg/L" },
+      "bioaccumulation": { "bcf": "17 (Fish), log Kow 2.42", "log_kow": 2.42, "is_bioaccumulative": false },
+      "persistence": { "soil_half_life_days": 180, "air_half_life_days": 7, "is_persistent": false },
+      "mobility": { "koc": "High mobility; pervasive groundwater contaminant across industrial sites", "is_mobile": true },
+      "pbt_classification": { "is_pbt": false, "is_vpvb": false, "is_pmt": false }
+    },
+    "safety_and_handling": {
+      "first_aid": {
+        "eyes": "Rinse with plenty of water for 15 minutes.",
+        "skin": "Wash with soap and water.",
+        "inhalation": "Move to fresh air. Oxygen if breathing labored.",
+        "ingestion": "Aspiration danger. Do not induce vomiting. Seek medical attention."
+      },
+      "personal_protective_equipment": {
+        "respiratory": "Supplied air or organic vapor respirator.",
+        "hands": "PVA or Viton gloves (permeates nitrile and latex quickly).",
+        "eyes": "Vapour-proof goggles.",
+        "skin_body": "Chemical apron and boots."
+      },
+      "fire_explosion": {
+        "flash_point": "No flash point under standard conditions (flammable vapors at elevated temperatures)",
+        "autoignition_temp": "410 deg C",
+        "firefighting_media": "Water spray, dry chemical, carbon dioxide. Thermal decomposition produces phosgene and hydrogen chloride."
+      },
+      "spill_handling": {
+        "containment": "Ventilate area. Soak up with inert absorbent. Do not let enter drains.",
+        "neutralization": "Hazardous waste incineration with flue gas scrubbing."
+      },
+      "storage_conditions": "Store in tightly closed containers in cool, well-ventilated location protected from direct sunlight."
+    },
+    "substitution": {
+      "functional_uses": ["Industrial vapor degreasing", "Metal parts cleaning", "Chemical synthesis"],
+      "hazard_driver": "Renal cell carcinoma (Carc. 1B), trigeminal neuropathy, cardiac teratogenicity.",
+      "safer_alternatives": [
+        { "chemical_class": "Aqueous Alkaline Cleaners", "examples": ["Surfactant-based ultrasonic aqueous cleaners"], "benefit": "Non-toxic, non-flammable, eliminates toxic volatile emissions." },
+        { "chemical_class": "Modified Alcohols", "examples": ["Alkoxy propanols (Dowclene)"], "benefit": "Non-carcinogenic, low toxicity, recyclable in vacuum degreasing machines." }
+      ]
+    },
+    "sources_provenance": {
+      "echa_chem": { "linked": true, "record_url": "https://chem.echa.europa.eu/substance-information/100.001.062", "last_synced": "2026-09-10" },
+      "kemi_prio": { "linked": true, "criteria_match": "Phase-out (Carc 1B, Muta 2)", "last_synced": "2026-09-10" },
+      "hsdb_pubchem": { "linked": true, "cid": 6575, "last_synced": "2026-09-10" },
+      "epa_comptox": { "linked": true, "dtxsid": "DTXSID0021383", "last_synced": "2026-09-10" },
+      "epa_ecotox": { "linked": true, "test_count": 180, "last_synced": "2026-09-10" },
+      "risctox_istas": { "linked": true, "concern_groups": ["Carcinogen", "Mutagen", "Neurotoxicant", "VOC"], "last_synced": "2026-09-10" }
+    }
+  }
+]

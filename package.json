@@ -1,0 +1,43 @@
+{
+  "name": "soc-shield",
+  "version": "1.0.0",
+  "description": "Project SOC-Shield — Multi-Regional Substances of Concern (REACH SVHC, RoHS, KemI PRIO, California Prop 65) compliance engine, CIRPASS-2 Digital Product Passport exporter, and native MCP server.",
+  "main": "src/api/server.js",
+  "scripts": {
+    "start": "node src/api/server.js",
+    "init-db": "node scripts/bootstrap_baseline.js",
+    "migrate:shield": "node scripts/migrate_soc_shield.js"
+  },
+  "keywords": [
+    "digital-product-passport",
+    "dpp",
+    "espr",
+    "cirpass-2",
+    "reach",
+    "svhc",
+    "rohs",
+    "kemi-prio",
+    "prop-65",
+    "substances-of-concern",
+    "mcp",
+    "whattio",
+    "asgaard"
+  ],
+  "author": "Asgaard Technology / whatt.io",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/whattio/soc-shield.git"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.8.1"
+  }
+}

@@ -1,0 +1,30 @@
+services:
+  soc-shield:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/whattio/soc-shield:1.0.0
+    container_name: whattio-soc-shield
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      SOC_DB_PATH: "/app/data/soc_database.sqlite"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-http://localhost:8080}"
+      WHATTIO_FEED_URL: "${WHATTIO_FEED_URL:-}"
+      WHATTIO_FEED_TOKEN: "${WHATTIO_FEED_TOKEN:-}"
+      WHATTIO_CORE_API_URL: "${WHATTIO_CORE_API_URL:-}"
+      ADMIN_API_KEY: "${ADMIN_API_KEY:-}"
+      SOC_EXTENSIONS_DIR: "${SOC_EXTENSIONS_DIR:-}"
+    volumes:
+      - soc_shield_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  soc_shield_data:

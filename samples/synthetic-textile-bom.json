@@ -1,0 +1,30 @@
+{
+  "bom_id": "SYNTH-TEX-2026-002",
+  "product_name": "Demo All-Weather Alpine Technical Parka",
+  "product_uri": "https://dpp.example.org/p/demo-alpine-technical-parka",
+  "category": "Textiles & Apparel",
+  "synthetic_fixture": true,
+  "bom_items": [
+    {
+      "component_name": "Waterproof Breathable Outer Membrane",
+      "material_type": "Fluoropolymer ePTFE",
+      "cas": "335-67-1",
+      "concentration_w_w": 0.04,
+      "detection_method": "LC-MS/MS PFAS Analysis"
+    },
+    {
+      "component_name": "Storm Flap Metal Snap Buttons",
+      "material_type": "Brass Alloy",
+      "cas": "7439-92-1",
+      "concentration_w_w": 0.22,
+      "detection_method": "XRF Screening"
+    },
+    {
+      "component_name": "Wrinkle-Resistant Cotton Inner Lining Finish",
+      "material_type": "Cross-linked Cellulose Finish",
+      "cas": "50-00-0",
+      "concentration_w_w": 0.06,
+      "detection_method": "ISO 14184-1 Free Formaldehyde Test"
+    }
+  ]
+}

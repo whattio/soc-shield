@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Disclaimer &amp; Terms of Use // whatt.io SOC Database</title>
+  <meta name="description" content="Official Legal Disclaimer, Terms of Use, and Limitation of Liability for the whatt.io Substances of Concern (SOC) Open Database.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tron.css?v=3.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="alternate icon" href="favicon.svg">
+  <style>
+    .legal-page-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .legal-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-dim);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .legal-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--tron-cyan);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-cyan-dim);
+      border-radius: var(--radius-sm);
+      background: rgba(0, 240, 255, 0.05);
+      transition: all 0.2s ease;
+    }
+    .legal-back-btn:hover {
+      background: rgba(0, 240, 255, 0.15);
+      border-color: var(--tron-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      transform: translateX(-2px);
+    }
+    .legal-header-box {
+      background: linear-gradient(135deg, rgba(8, 16, 32, 0.9), rgba(3, 7, 18, 0.95));
+      border: 1px solid var(--border-dim);
+      border-left: 4px solid var(--tron-amber);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .legal-title-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--tron-amber);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .legal-title {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .legal-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .legal-meta-strip span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legal-card {
+      background: rgba(8, 16, 32, 0.7);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+    .legal-section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .legal-sec-num {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tron-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--border-cyan-dim);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+    .legal-sec-title {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .legal-body-text {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .legal-body-text p {
+      margin-bottom: 14px;
+    }
+    .legal-body-text p:last-child {
+      margin-bottom: 0;
+    }
+    .legal-warning-callout {
+      background: rgba(255, 0, 85, 0.08);
+      border: 1px solid var(--border-crimson-dim);
+      border-left: 4px solid var(--tron-crimson);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #fecdd3;
+    }
+    .legal-warning-callout strong {
+      color: var(--tron-crimson);
+      font-family: var(--font-mono);
+      display: block;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .legal-info-callout {
+      background: rgba(0, 240, 255, 0.06);
+      border: 1px solid var(--border-cyan-dim);
+      border-left: 4px solid var(--tron-cyan);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #cffafe;
+    }
+    .legal-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+    }
+    .legal-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+    .legal-checklist li:last-child {
+      border-bottom: none;
+    }
+    .legal-checklist-icon {
+      color: var(--tron-cyan);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .legal-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 40px;
+      padding: 24px;
+      background: rgba(8, 16, 32, 0.85);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-md);
+    }
+    @media (max-width: 768px) {
+      .legal-page-container {
+        padding: 20px 14px 60px;
+      }
+      .legal-title {
+        font-size: 18px;
+      }
+      .legal-card {
+        padding: 18px;
+      }
+      .legal-sec-title {
+        font-size: 14px;
+      }
+      .legal-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="legal-page-container">
+
+    <!-- Navigation Header -->
+    <nav class="legal-top-nav">
+      <a href="/" class="legal-back-btn">
+        <span>←</span> BACK TO SOC INTELLIGENCE DATABASE
+      </a>
+      <div style="display: flex; gap: 8px;">
+        <a href="/api/legal" target="_blank" class="tron-btn" style="font-size: 11px; padding: 6px 12px;">
+          <span>🔌</span> API LEGAL JSON
+        </a>
+        <button class="tron-btn" onclick="window.print()" style="font-size: 11px; padding: 6px 12px;">
+          <span>🖨</span> PRINT / PDF
+        </button>
+      </div>
+    </nav>
+
+    <!-- Header Banner -->
+    <header class="legal-header-box">
+      <div class="legal-title-tag">LEGAL COMPLIANCE &amp; RISK MITIGATION // whatt.io</div>
+      <h1 class="legal-title">LEGAL DISCLAIMER &amp; TERMS OF USE: SOC OPEN DATABASE</h1>
+      <div class="legal-meta-strip">
+        <span><span>🏛</span> ISSUER: whatt.io</span>
+        <span><span>📅</span> EFFECTIVE DATE: SEPTEMBER 11, 2026</span>
+        <span><span>📄</span> VERSION: 1.0 (PRODUCTION)</span>
+        <span><span>🌐</span> APPLIES TO: WEB UI, REST API &amp; MCP</span>
+      </div>
+    </header>
+
+    <!-- § 1 -->
+    <article class="legal-card">
+      <div class="legal-section-header">
+        <span class="legal-sec-num">§ 1</span>
+        <h2 class="legal-sec-title">Nature of Service and Data Provenance</h2>
+      </div>
+      <div class="legal-body-text">
+        <p>
+          The <strong>Substances of Concern (SOC) Database</strong> provided by <strong>whatt.io</strong> is an open-source aggregation service. The data contained herein is retrieved directly from official governmental and regulatory channels, including but not limited to:
+        </p>
+        <ul class="legal-checklist">
+          <li><span class="legal-checklist-icon">✓</span> <strong>Swedish Chemicals Agency (KemI)</strong> — PRIO Prioritisation Tool &amp; Phase-Out / Risk-Reduction criteria.</li>
+          <li><span class="legal-checklist-icon">✓</span> <strong>European Chemicals Agency (ECHA)</strong> — REACH SVHC Candidate List, Annex XIV Authorisation, and Annex XVII Restrictions.</li>
+          <li><span class="legal-checklist-icon">✓</span> <strong>United States Federal Agencies</strong> — US EPA CompTox Chemicals Dashboard, EPA ECOTOX Knowledgebase, and NIH NLM PubChem / HSDB.</li>
+          <li><span class="legal-checklist-icon">✓</span> <strong>International Environmental Protocols</strong> — Stockholm Convention on Persistent Organic Pollutants (POPs), Minamata Convention, and ISTAS RISCTOX.</li>
+        </ul>
+        <div class="legal-info-callout">
+          <strong>TECHNICAL CONDUIT STATUS</strong>
+          whatt.io acts solely as a technical conduit; we do not alter, modify, curate, or validate the raw data provided by these official sources. The data is served "as-is" via Web UI, REST API, and Model Context Protocol (MCP) for the purpose of facilitating Digital Product Passport (DPP) compliance.
+        </div>
+      </div>
+    </article>
+
+    <!-- § 2 -->
+    <article class="legal-card">
+      <div class="legal-section-header">
+        <span class="legal-sec-num">§ 2</span>
+        <h2 class="legal-sec-title">"As-Is" and "As-Available" Provision</h2>
+      </div>
+      <div class="legal-body-text">
+        <p>
+          The SOC Database is provided to the public and API consumers on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.
+        </p>
+        <p>
+          whatt.io makes no representations or warranties of any kind, express or implied, regarding the completeness, accuracy, timeliness, or reliability of the information provided through the web portal, automated endpoints, or decentralized export schemas.
+        </p>
+      </div>
+    </article>
+
+    <!-- § 3 -->
+    <article class="legal-card">
+      <div class="legal-section-header">
+        <span class="legal-sec-num">§ 3</span>
+        <h2 class="legal-sec-title">Disclaimer of Warranties</h2>
+      </div>
+      <div class="legal-body-text">
+        <p>
+          To the maximum extent permitted by applicable law, whatt.io explicitly disclaims all warranties, express or implied, including but not limited to:
+        </p>
+        <div class="legal-warning-callout">
+          <strong>EXPLICIT WARRANTY EXCLUSIONS</strong>
+          <ul class="legal-checklist" style="margin: 6px 0 0 0;">
+            <li><strong>Implied Warranties of Merchantability:</strong> No guarantee that the data is fit for a specific commercial purpose or industrial manufacture.</li>
+            <li><strong>Fitness for a Particular Purpose:</strong> No guarantee that the data will suffice for specific legal compliance audits or statutory filings.</li>
+            <li><strong>Accuracy &amp; Completeness:</strong> No warranty that the data is exhaustive or free from errors inherent in the upstream source material.</li>
+            <li><strong>Uninterrupted Service:</strong> No guarantee that the API, MCP gateway, or website will be available without interruption, latency, or server downtime.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- § 4 -->
+    <article class="legal-card">
+      <div class="legal-section-header">
+        <span class="legal-sec-num">§ 4</span>
+        <h2 class="legal-sec-title">Limitation of Liability</h2>
+      </div>
+      <div class="legal-body-text">
+        <div class="legal-warning-callout">
+          <strong>COMPREHENSIVE RELEASE OF LIABILITY</strong>
+          Under no circumstances shall whatt.io, its founders, employees, contributors, or affiliates be held liable for any direct, indirect, incidental, consequential, special, or punitive damages arising out of the use of, or the inability to use, this database.
+        </div>
+        <p>
+          This limitation applies to, but is not limited to:
+        </p>
+        <ul class="legal-checklist">
+          <li><span class="legal-checklist-icon">✕</span> Statutory or legal penalties, fines, or sanctions levied by regulatory authorities.</li>
+          <li><span class="legal-checklist-icon">✕</span> Product recalls, customs impoundments, or commercial stop-sale orders.</li>
+          <li><span class="legal-checklist-icon">✕</span> Financial losses, business interruption, or loss of goodwill resulting from reliance on data served by this platform.</li>
+          <li><span class="legal-checklist-icon">✕</span> Discrepancies between automated BOM audits and official laboratory chemical analysis.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- § 5 -->
+    <article class="legal-card">
+      <div class="legal-section-header">
+        <span class="legal-sec-num">§ 5</span>
+        <h2 class="legal-sec-title">User Responsibility and Duty to Verify</h2>
+      </div>
+      <div class="legal-body-text">
+        <p>
+          The use of the SOC Database is entirely at the user's own risk. Users are hereby notified that this database is an operational productivity and discovery tool and <strong>not a substitute for professional legal, toxicological, or chemical regulatory counsel</strong>.
+        </p>
+        <p>It is the sole responsibility of the user to:</p>
+        <ul class="legal-checklist">
+          <li><span class="legal-checklist-icon">1.</span> <strong>Verify critical data</strong> against the original official source documents (ECHA Official Journal, KemI PRIO database, EPA CompTox).</li>
+          <li><span class="legal-checklist-icon">2.</span> <strong>Ensure compliance</strong> with the latest promulgated versions of EU REACH (EC 1907/2006), RoHS (2011/65/EU), EU ESPR (2024/1781), and applicable national statutes.</li>
+          <li><span class="legal-checklist-icon">3.</span> <strong>Conduct independent audits</strong> and certified laboratory assays before finalizing Digital Product Passports or regulatory declarations.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- § 6 -->
+    <article class="legal-card">
+      <div class="legal-section-header">
+        <span class="legal-sec-num">§ 6</span>
+        <h2 class="legal-sec-title">Open Source License &amp; Continuity</h2>
+      </div>
+      <div class="legal-body-text">
+        <p>
+          This database and its associated software are provided free of charge as an open-source contribution to the circular economy and industrial product transparency.
+        </p>
+        <p>
+          By accessing the web interface, utilizing the REST API, or issuing queries through the Model Context Protocol (MCP), the user agrees to these terms and acknowledges that whatt.io provides no guarantee of service continuity, schema permanence, or long-term data persistence.
+        </p>
+      </div>
+    </article>
+
+    <!-- Footer Action -->
+    <div class="legal-footer-actions">
+      <div>
+        <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px;">
+          QUESTIONS REGARDING LEGAL GOVERNANCE?
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">
+          Visit <a href="https://whatt.io" target="_blank" style="color: var(--tron-cyan);">whatt.io</a> or inspect our open-source codebase on <a href="https://github.com/whattio/soc-shield" target="_blank" style="color: var(--tron-cyan);">GitHub</a>.
+        </div>
+      </div>
+      <a href="/" class="tron-btn tron-btn-primary" style="font-size: 12px; padding: 10px 20px;">
+        <span>✓</span> RETURN TO DATABASE
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+SoC-Shield (whatt.io Substances of Concern Intelligence Engine)
+Copyright (c) 2026 Asgaard Technology / whatt.io
+
+This software is dual-licensed under the GNU Affero General Public License v3.0
+(AGPL-3.0-only, see LICENSE) and a Commercial License (see COMMERCIAL-LICENSE.md).
+
+================================================================================
+Third-Party Software Dependencies
+================================================================================
+
+- express (MIT License)
+  https://expressjs.com/
+- cors (MIT License)
+  https://github.com/expressjs/cors
+- better-sqlite3 (MIT License)
+  https://github.com/WiseLibs/better-sqlite3
+  Includes SQLite (Public Domain — https://www.sqlite.org/copyright.html)
+
+================================================================================
+Public Regulatory & Scientific Reference Data Provenance
+================================================================================
+
+SoC-Shield harmonizes chemical identifiers and regulatory classification logic
+derived from public governmental and standards sources (served "as-is" without
+warranty; users must verify regulatory filings against primary official texts):
+
+- European Chemicals Agency (ECHA) — REACH SVHC Candidate List, Annex XIV,
+  Annex XVII, and SCIP schemas (https://echa.europa.eu/)
+- Swedish Chemicals Agency (KemI) — PRIO Database criteria
+  (https://www.kemi.se/prio-start)
+- California Office of Environmental Health Hazard Assessment (OEHHA) —
+  Proposition 65 Chemical List (https://oehha.ca.gov/proposition-65)
+- National Institutes of Health (NIH / NLM) — PubChem & HSDB public APIs
+  (https://pubchem.ncbi.nlm.nih.gov/)
+- U.S. Environmental Protection Agency (US EPA) — CompTox & ECOTOX public
+  reference endpoints (https://comptox.epa.gov/)
+- European Commission / CIRPASS-2 — Digital Product Passport Core Ontology &
+  EU ESPR Regulation (EU) 2024/1781 vocabulary
+  (https://data.cirpass2.eu/)
+
+Bundled Static Baseline Snapshot & Material Specimen Assets:
+- `src/data/baseline_substances.jsonl.gz` & `src/data/provenance.json`:
+  Dated `2026.12-official` snapshot containing 2,747 agency-verified chemical
+  records (zero synthetic chemical rows).
+- `public/assets/specimens/*.webp`: 18 bundled Dark Slate Studio material
+  archetype WebP thumbnails distributed under Asgaard Technology / whatt.io
+  copyright and GNU AGPLv3 terms.

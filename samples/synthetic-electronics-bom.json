@@ -1,0 +1,37 @@
+{
+  "bom_id": "SYNTH-ELEC-2026-001",
+  "product_name": "Demo Industrial IoT Edge Gateway v4",
+  "product_uri": "https://dpp.example.org/p/demo-iot-gateway-v4",
+  "category": "Electronics & Telecommunications",
+  "synthetic_fixture": true,
+  "bom_items": [
+    {
+      "component_name": "Main PCB Through-Hole Connector Solder",
+      "material_type": "Tin-Lead Solder Alloy",
+      "cas": "7439-92-1",
+      "concentration_w_w": 0.35,
+      "detection_method": "XRF Screening"
+    },
+    {
+      "component_name": "Impact-Resistant Optical Polycarbonate Housing",
+      "material_type": "Polycarbonate (PC)",
+      "cas": "80-05-7",
+      "concentration_w_w": 0.14,
+      "detection_method": "HPLC Residual Monomer Test"
+    },
+    {
+      "component_name": "Flame-Retarded ABS Inner Mounting Bracket",
+      "material_type": "ABS / Brominated Flame Retardant",
+      "cas": "1163-19-5",
+      "concentration_w_w": 1.8,
+      "detection_method": "Supplier Material Declaration"
+    },
+    {
+      "component_name": "Flexible PVC Power Cable Jacket",
+      "material_type": "Plasticized PVC",
+      "cas": "117-81-7",
+      "concentration_w_w": 11.2,
+      "detection_method": "GC-MS Phthalate Scan"
+    }
+  ]
+}
