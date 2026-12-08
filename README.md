@@ -1,3 +1,5 @@
+<div align="center">
+
 # SoC-Shield
 
 > Multi-regional Substances of Concern (EU REACH SVHC, RoHS, Stockholm POPs, Swedish KemI PRIO, California Prop 65) compliance engine, CIRPASS-2 Digital Product Passport exporter, SHA-256 proof generator, and native MCP server.
@@ -6,6 +8,44 @@
 [![Commercial License](https://img.shields.io/badge/Commercial_License-Available-gold.svg)](./COMMERCIAL-LICENSE.md)
 [![MCP Ready](https://img.shields.io/badge/MCP-JSON--RPC_Ready-00c853.svg)](#model-context-protocol-mcp)
 [![Try Free Hosted](https://img.shields.io/badge/Try_Free_Web_App-whattio.app-7c4dff.svg)](https://whattio.app)
+[![Whitepaper](https://img.shields.io/badge/Whitepaper-WIO--WP--2026--004-10b981.svg)](https://research.whattio.me/papers/soc-shield-multi-regional-chemical-intelligence-dpp)
+
+<br />
+
+<img src="./docs/screenshots/soc-shield-matrix.jpg" alt="SoC-Shield Multi-Regional Substances of Concern Matrix" width="100%" />
+
+</div>
+
+---
+
+## Visual Tour
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/screenshots/soc-shield-dossier.jpg" alt="SoC-Shield Substance Dossier Modal with Dark Slate Specimen & 2D Toggle" />
+      <br />
+      <strong>Interactive Substance Dossier</strong> — Dark Slate specimen viewer with 1-click <code>SPECIMEN / 2D STRUCTURE</code> toggle, CAS/EC identifiers &amp; regulatory status.
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/screenshots/soc-shield-bom-audit.jpg" alt="SoC-Shield 3-Tier BOM Compliance Audit" />
+      <br />
+      <strong>3-Tier BOM Compliance Audit</strong> — Instant CAS-roster screening across EU REACH/RoHS/POPs, Sweden KemI PRIO &amp; California Prop 65.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/screenshots/soc-shield-mcp-hub.jpg" alt="SoC-Shield 12 Native MCP Tools and REST API Console" />
+      <br />
+      <strong>Developer &amp; MCP Hub</strong> — 12 zero-auth HTTP JSON-RPC 2.0 tools (<code>/api/mcp</code>) and interactive REST API console.
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/screenshots/soc-shield-specimens-mosaic.webp" alt="SoC-Shield 18-Archetype Offline Dark Slate Material Specimen Pack" />
+      <br />
+      <strong>18-Archetype Dark Slate Specimen Pack</strong> — Bundled offline macro WebPs covering all 2,747 catalog substances with zero external dependencies.
+    </td>
+  </tr>
+</table>
 
 ---
 
